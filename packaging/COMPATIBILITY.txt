@@ -1,0 +1,34 @@
+NIGHTBLOOM 2.0.0 — COMPATIBILITY
+================================
+
+TARGET SYSTEM
+- Windows 11 64-bit.
+- x64 architecture.
+- Windows 11 24H2 (build 26100) or later recommended.
+- Earlier Windows 11 versions are supported when the legacy Advanced Color API
+  and the graphics driver allow it.
+- Self-contained executable: no separate .NET installation required.
+- Works offline.
+
+HARDWARE AND SESSION
+- An HDR display and a graphics driver that correctly exposes the Windows CCD
+  APIs are required to turn HDR on.
+- Remote Desktop sessions generally cannot control the HDR state of physical
+  displays.
+- A brief black screen or flicker may occur while switching.
+
+SCOPE
+- The app controls the Windows-managed global HDR setting for the selected monitor.
+- It does not control a game’s own in-game HDR setting.
+- It does not use any proprietary NVIDIA or AMD API.
+- It does not normally require administrator privileges.
+
+FALLBACK LIMITATIONS
+On versions earlier than Windows 11 24H2, the legacy API groups HDR and advanced
+color together. A WCG-only display may therefore be reported as advanced-color
+capable without the HDR distinction being as precise as on 24H2.
+
+SIGNATURE
+This 2.0.0 release is not digitally signed. No self-signed, test or untrusted
+certificate is applied. Verify SHA256SUMS.txt and always get the package from a
+trusted source.

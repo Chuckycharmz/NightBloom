@@ -1,20 +1,22 @@
 # Architecture
 
-L’interface WPF ne contient pas de logique Win32 ni de règles de profils. Les dépendances sont composées dans `App.xaml.cs` sans conteneur externe.
+The WPF interface contains no Win32 logic and no profile rules. Dependencies are composed in `App.xaml.cs` without an external container.
 
 ```text
 MainWindow / Tray / Hotkey
           │
-          ├── IDisplayService ── QueryDisplayConfig + noms des cibles
+          ├── IDisplayService ── QueryDisplayConfig + target names
           ├── IHdrService ────── DisplayConfigGet/SetDeviceInfo
-          ├── ISettingsService ─ JSON atomique
-          └── IStartupService ── clé Run de l’utilisateur
+          ├── ISettingsService ─ atomic JSON
+          └── IStartupService ── per-user Run key
 
-GameProcessMonitor ─ événements démarrage/arrêt ─> ProfileExecutionCoordinator
-                                                   ├── IDisplayService
-                                                   └── IHdrService
+GameProcessMonitor ─ start/stop events ─> ProfileExecutionCoordinator
+                                           ├── IDisplayService
+                                           └── IHdrService
 ```
 
-`ProfileExecutionCoordinator` sérialise les transitions avec un sémaphore. Il conserve, par identifiant de moniteur, l’état initial et la pile logique des profils actifs. Cette classe n’a aucune dépendance WPF et se teste avec des doublures.
+`ProfileExecutionCoordinator` serializes transitions with a semaphore. For each monitor ID it keeps the initial state and the logical stack of active profiles. This class has no WPF dependency and is tested with test doubles.
 
-Le moniteur de processus n’émet un événement qu’au passage arrêté→actif ou actif→arrêté. Plusieurs processus correspondant au même exécutable sont donc traités comme une seule session de jeu.
+The process monitor only raises an event on a stopped→running or running→stopped transition. Several processes matching the same executable are therefore treated as a single game session.
+
+User-facing text lives in `Localization/Strings.en.xaml` and `Localization/Strings.fr.xaml`. XAML uses `DynamicResource`, so switching language in Settings updates the interface without a restart; code reads the same strings through `Loc.T` / `Loc.F`.

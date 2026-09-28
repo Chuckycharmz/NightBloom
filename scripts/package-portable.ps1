@@ -61,10 +61,10 @@ New-Item -ItemType Directory -Path $packageDirectory -Force | Out-Null
 
 try {
     Copy-Item -LiteralPath $publishedExecutable -Destination (Join-Path $stageDirectory 'NightBloom.exe')
-    Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\README-utilisateur.md') -Destination $stageDirectory
-    Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\COMPATIBILITE.txt') -Destination $stageDirectory
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\README-user.md') -Destination $stageDirectory
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'packaging\COMPATIBILITY.txt') -Destination $stageDirectory
 
-    $payloadNames = @('NightBloom.exe', 'README-utilisateur.md', 'COMPATIBILITE.txt')
+    $payloadNames = @('NightBloom.exe', 'README-user.md', 'COMPATIBILITY.txt')
     $sumLines = foreach ($name in $payloadNames) {
         $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $stageDirectory $name)).Hash.ToLowerInvariant()
         "$hash *$name"
@@ -77,7 +77,7 @@ try {
     New-Item -ItemType Directory -Path $verificationDirectory -Force | Out-Null
     Expand-Archive -LiteralPath $zipPath -DestinationPath $verificationDirectory
 
-    $expectedNames = @('COMPATIBILITE.txt', 'NightBloom.exe', 'README-utilisateur.md', 'SHA256SUMS.txt') | Sort-Object
+    $expectedNames = @('COMPATIBILITY.txt', 'NightBloom.exe', 'README-user.md', 'SHA256SUMS.txt') | Sort-Object
     $actualFiles = @(Get-ChildItem -LiteralPath $verificationDirectory -File -Recurse)
     $actualNames = @($actualFiles | ForEach-Object { $_.Name } | Sort-Object)
     if (Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames) {

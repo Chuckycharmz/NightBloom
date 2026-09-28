@@ -1,53 +1,55 @@
 # NightBloom
 
-NightBloom (anciennement HDR Game Switcher) est une application Windows 11 légère qui lit et modifie le HDR global de Windows, moniteur par moniteur, et peut appliquer automatiquement une politique HDR lorsqu’un jeu configuré démarre. Elle est écrite en C#/.NET 8 avec WPF et ne nécessite ni connexion Internet à l’exécution, ni droits administrateur dans un usage normal.
+NightBloom (formerly HDR Game Switcher) is a lightweight Windows 11 app that reads and changes the Windows global HDR setting, monitor by monitor, and can automatically apply an HDR policy when a configured game starts. It is written in C#/.NET 8 with WPF and needs neither an Internet connection at runtime nor administrator rights in normal use.
 
-> L’application contrôle l’état HDR géré par Windows pour l’écran choisi. Elle ne contrôle pas l’option HDR propre au moteur ou au menu graphique d’un jeu.
+> The app controls the Windows-managed HDR state for the selected display. It does not control the HDR option of a game’s engine or graphics menu.
 
-## Fonctionnalités
+## Features
 
-- détection des moniteurs actifs et de l’écran principal ;
-- état et compatibilité HDR relus avec les API CCD de Windows ;
-- activation, désactivation et bascule par moniteur ;
-- profils `.exe` avec action au lancement et restauration à la fermeture ;
-- arbitrage déterministe de plusieurs jeux simultanés ;
-- raccourci global configurable (`Ctrl+Shift+H` par défaut) ;
-- icône et commandes rapides dans la zone de notification ;
-- démarrage automatique dans le contexte de l’utilisateur courant ;
-- configuration JSON atomique et journaux locaux ;
-- diagnostic en ligne de commande ;
-- exécutable autonome `win-x64` publiable en un fichier.
+- detection of active monitors and of the primary display;
+- HDR state and capability read through the Windows CCD APIs;
+- per-monitor turn on, turn off and toggle;
+- `.exe` profiles with an action at launch and restore on exit;
+- deterministic arbitration between several games running at once;
+- configurable global shortcut (`Ctrl+Shift+H` by default);
+- notification-area icon with quick commands;
+- automatic startup in the current user’s context;
+- atomic JSON configuration and local logs;
+- command-line diagnostics;
+- self-contained single-file `win-x64` executable;
+- English and French interface (English by default), switchable live in Settings.
 
 ### Interface
 
-- navigation latérale (Écrans, Jeux, Réglages) et raccourcis `Ctrl+1` à `Ctrl+3`, `F5`, `Ctrl+N` ;
-- vue d’ensemble : écrans actifs, HDR activé, jeux surveillés et jeu en cours ;
-- cartes d’écran numérotées comme « Identifier », avec choix de l’écran du raccourci en un clic ;
-- cartes de jeux avec l’icône réelle de l’exécutable, pause, modification et suppression directes ;
-- ajout d’un jeu par glisser-déposer d’un `.exe` dans la fenêtre ;
-- relecture automatique de l’état HDR au retour dans la fenêtre et après un changement d’affichage Windows ;
-- icônes [Lucide](https://lucide.dev), régénérables avec `scripts\generate-lucide-icons.ps1`.
+- side navigation (Displays, Games, Settings) and shortcuts `Ctrl+1` to `Ctrl+3`, `F5`, `Ctrl+N`;
+- overview: active displays, HDR on, watched games and game currently running;
+- display cards numbered like “Identify”, with one-click choice of the shortcut display;
+- game cards with the executable’s real icon, and direct pause, edit and delete;
+- add a game by dragging and dropping an `.exe` onto the window;
+- HDR state automatically re-read when returning to the window and after a Windows display change;
+- [Lucide](https://lucide.dev) icons, regenerated with `scripts\generate-lucide-icons.ps1`;
+- NightBloom palette: Carbon Black, Charcoal Brown, Silver, Floral White and Spicy Paprika.
 
-Une brève extinction ou un clignotement de l’écran est normal pendant un changement HDR.
+A brief black screen or flicker is normal while HDR switches.
 
-## Captures
+## Screenshots
 
-Captures à ajouter après validation visuelle sur les écrans physiques ciblés :
+Screenshots to add after visual validation on the target physical displays:
 
-- tableau de bord avec plusieurs écrans ;
-- éditeur de profil ;
-- menu de la zone de notification ;
-- page Paramètres.
+- dashboard with several displays;
+- profile editor;
+- notification-area menu;
+- Settings page.
 
-## Prérequis de développement
+## Development prerequisites
 
-- Windows 11 64 bits ;
-- SDK .NET 8 x64 (`dotnet --list-sdks` doit afficher une version `8.0.x`) ;
-- PowerShell 5.1 ou plus récent.
+- Windows 11 64-bit;
+- .NET 8 SDK x64 (`dotnet --list-sdks` must list an `8.0.x` version);
+- PowerShell 5.1 or later.
 
-Le Windows SDK n’est pas requis pour compiler les déclarations P/Invoke déjà présentes, mais son fichier `wingdi.h` est la référence à utiliser pour contrôler les structures lors d’une mise à jour. Les structures modernes HDR correspondent au SDK Windows 11 24H2 ou plus récent.
+The Windows SDK is not required to compile the existing P/Invoke declarations, but its `wingdi.h` file is the reference to check the structures against when updating them. The modern HDR structures match the Windows 11 24H2 SDK or later.
 
-Si le SDK .NET 8 manque, installation officielle avec WinGet :
+If the .NET 8 SDK is missing, install it officially with WinGet:
 
 ```powershell
 winget install Microsoft.DotNet.SDK.8
@@ -58,151 +60,152 @@ winget install Microsoft.DotNet.SDK.8
 ```text
 NightBloom.sln
 ├── src/NightBloom/
-│   ├── Interop/                 déclarations Win32 CCD
-│   ├── Models/                  moniteurs, profils et paramètres
-│   ├── Services/                HDR, affichage, processus, persistance, tray, raccourci
-│   ├── Themes/                  thème, icônes Lucide générées (Icons.xaml)
-│   ├── App.xaml(.cs)            palette NightBloom, styles, composition et cycle de vie
-│   ├── MainWindow.xaml(.cs)     interface principale
-│   ├── ConfirmDialog.xaml(.cs)  confirmations aux couleurs de l’application
-│   └── ProfileDialog.xaml(.cs)  éditeur de profil
-├── tests/NightBloom.Tests/ exécutable de tests sans dépendance externe
-├── scripts/build.ps1            build, tests et publication
-├── scripts/generate-icon.ps1    NightBloom.ico depuis Assets/NightBloom_v2.png
-├── scripts/generate-lucide-icons.ps1  Themes/Icons.xaml depuis Lucide
-└── artifacts/publish/win-x64/   résultat publié (généré)
+│   ├── Interop/                 Win32 CCD declarations
+│   ├── Localization/            English and French strings, Loc helper
+│   ├── Models/                  monitors, profiles and settings
+│   ├── Services/                HDR, display, processes, persistence, tray, shortcut
+│   ├── Themes/                  theme, generated Lucide icons (Icons.xaml)
+│   ├── App.xaml(.cs)            NightBloom palette, styles, composition and lifecycle
+│   ├── MainWindow.xaml(.cs)     main interface
+│   ├── ConfirmDialog.xaml(.cs)  confirmations in the app’s style
+│   └── ProfileDialog.xaml(.cs)  profile editor
+├── tests/NightBloom.Tests/      test runner with no external dependency
+├── scripts/build.ps1            build, tests and publish
+├── scripts/generate-icon.ps1    NightBloom.ico from Assets/NightBloom_v2.png
+├── scripts/generate-lucide-icons.ps1  Themes/Icons.xaml from Lucide
+└── artifacts/publish/win-x64/   published output (generated)
 ```
 
-## Compiler et tester
+## Build and test
 
-Depuis la racine du dépôt :
+From the repository root:
 
 ```powershell
 dotnet build NightBloom.sln -c Debug
 dotnet run --project tests/NightBloom.Tests/NightBloom.Tests.csproj -c Debug --no-restore
 ```
 
-Le projet de tests est un lanceur unitaire autonome afin de ne pas ajouter de framework NuGet au logiciel. Il retourne le code `0` si tous les tests réussissent et teste uniquement des doublures de HDR : il ne change jamais le véritable état HDR de la machine.
+The test project is a self-contained unit test runner, so no NuGet test framework is added to the software. It returns exit code `0` when all tests pass and only uses HDR test doubles: it never changes the machine’s real HDR state.
 
-La chaîne complète peut être exécutée avec :
+The full pipeline can be run with:
 
 ```powershell
 .\scripts\build.ps1
 ```
 
-Elle crée également le paquet portable vérifié `artifacts\package\NightBloom-v2.0.0-win-x64.zip`.
+It also creates the verified portable package `artifacts\package\NightBloom-v2.0.0-win-x64.zip`.
 
-## Publication autonome
+## Self-contained publish
 
-Commande exacte :
+Exact command:
 
 ```powershell
 dotnet publish src/NightBloom/NightBloom.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=true -o artifacts/publish/win-x64
 ```
 
-L’exécutable final se trouve dans `artifacts/publish/win-x64/NightBloom.exe`. Il peut être copié et lancé sans installation séparée de .NET.
+The final executable is `artifacts/publish/win-x64/NightBloom.exe`. It can be copied and run without a separate .NET installation.
 
-### Paquet portable
+### Portable package
 
-Le paquet transmissible peut aussi être produit indépendamment avec :
+The distributable package can also be produced on its own with:
 
 ```powershell
 .\scripts\package-portable.ps1 -Version 2.0.0
 ```
 
-Cette commande autonome publie l’exécutable dans `artifacts\publish\v2.0.0\win-x64`. Le ZIP contient uniquement `NightBloom.exe`, `README-utilisateur.md`, `COMPATIBILITE.txt` et `SHA256SUMS.txt`. Le script extrait ensuite le ZIP dans un dossier temporaire, contrôle sa liste de fichiers, refuse les extensions de développement, vérifie toutes les sommes SHA-256 et lance le diagnostic depuis la copie extraite. Le dossier temporaire est supprimé après la vérification.
+This standalone command publishes the executable to `artifacts\publish\v2.0.0\win-x64`. The ZIP contains only `NightBloom.exe`, `README-user.md`, `COMPATIBILITY.txt` and `SHA256SUMS.txt`. The script then extracts the ZIP to a temporary folder, checks its file list, rejects development file extensions, verifies every SHA-256 checksum and runs the diagnostics from the extracted copy. The temporary folder is deleted after verification.
 
-La version 2.0.0 est volontairement **non signée**. Aucun certificat auto-signé, de test ou non fiable n’est utilisé ; un avertissement SmartScreen est donc possible jusqu’à ce qu’une réputation ou une signature de confiance soit disponible.
+Release 2.0.0 is deliberately **unsigned**. No self-signed, test or untrusted certificate is used, so a SmartScreen warning is possible until a reputation or a trusted signature is available.
 
-## API HDR et compatibilité
+## HDR APIs and compatibility
 
-L’application énumère les chemins actifs avec `GetDisplayConfigBufferSizes` et `QueryDisplayConfig`, puis obtient les noms avec `DisplayConfigGetDeviceInfo`.
+The app enumerates active paths with `GetDisplayConfigBufferSizes` and `QueryDisplayConfig`, then gets names with `DisplayConfigGetDeviceInfo`.
 
-- Windows 11 24H2 (build 26100) et versions plus récentes : `DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2` et `DISPLAYCONFIG_SET_HDR_STATE` ; les indicateurs HDR et WCG sont donc distincts.
-- Windows 11 antérieur : repli sur `DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO` et `DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE`.
+- Windows 11 24H2 (build 26100) and later: `DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2` and `DISPLAYCONFIG_SET_HDR_STATE`; the HDR and WCG flags are therefore separate.
+- Earlier Windows 11: falls back to `DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO` and `DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE`.
 
-Chaque écriture est suivie de plusieurs relectures auprès de Windows. Une opération n’est annoncée comme réussie que si l’état relu correspond à la demande. Les tailles critiques des structures P/Invoke sont également validées au démarrage.
+Every write is followed by several reads back from Windows. An operation is reported as successful only when the state read back matches the request. The critical P/Invoke structure sizes are also validated at startup.
 
-### Diagnostic
+### Diagnostics
 
-Dans PowerShell ou l’invite de commandes :
+In PowerShell or the command prompt:
 
 ```powershell
 .\artifacts\publish\win-x64\NightBloom.exe --diagnostic
 ```
 
-Le diagnostic affiche la version réelle de Windows, l’API choisie, le nom et l’identifiant de chaque écran actif, sa compatibilité et son état HDR. Il ne change aucun réglage.
+The diagnostics show the actual Windows version, the selected API, and the name, ID, capability and HDR state of each active display. They change no setting.
 
-## Profils de jeux
+## Game profiles
 
-Un profil conserve le chemin absolu de l’exécutable, le moniteur ciblé, l’action au lancement, l’option de restauration et son activation individuelle. La surveillance prend un instantané des processus à l’intervalle configuré (3 secondes par défaut) et ne réécrit pas continuellement le même état.
+A profile stores the executable’s absolute path, the target monitor, the launch action, the restore option and whether it is enabled. Monitoring takes a snapshot of processes at the configured interval (3 seconds by default) and does not keep rewriting the same state.
 
-Le chemin complet est comparé lorsqu’il est accessible. Si Windows refuse la lecture du chemin, une correspondance par nom n’est acceptée que lorsqu’un seul profil actif utilise ce nom d’exécutable ; le statut devient alors « Inaccessible » et le repli est journalisé. Cette règle réduit les faux positifs.
+The full path is compared when it is readable. If Windows denies reading the path, a name match is accepted only when a single active profile uses that executable name; the status then becomes “Inaccessible” and the fallback is logged. This rule reduces false positives.
 
-### Jeux simultanés
+### Simultaneous games
 
-La règle est la suivante, séparément pour chaque moniteur :
+The rule, applied separately for each monitor:
 
-1. l’état réel est mémorisé lorsque le premier profil démarre ;
-2. le dernier profil démarré dont l’action n’est pas « Ne rien modifier » a priorité ;
-3. à sa fermeture, le profil explicite encore actif le plus récent reprend la priorité ;
-4. aucun ancien état n’est restauré tant qu’un autre profil reste actif ;
-5. après la fermeture du dernier profil, l’état initial est restauré si au moins un profil de cette session demandait la restauration.
+1. the real state is remembered when the first profile starts;
+2. the most recently started profile whose action is not “Leave unchanged” takes priority;
+3. when it closes, the most recent explicit profile still running takes priority again;
+4. no previous state is restored while another profile is still running;
+5. after the last profile closes, the initial state is restored if at least one profile of that session asked for a restore.
 
-Un changement manuel effectué pendant une session de jeux active est accepté et n’est pas constamment annulé. Il peut toutefois être remplacé au prochain démarrage/arrêt de profil, et l’état mémorisé avant le premier jeu reste la cible de restauration finale.
+A manual change made during an active game session is accepted and is not constantly undone. It may however be replaced at the next profile start/stop, and the state remembered before the first game remains the final restore target.
 
-## Paramètres et journaux
+## Settings and logs
 
-- paramètres : `%LocalAppData%\NightBloom\settings.json` ;
-- journaux : `%LocalAppData%\NightBloom\Logs\`.
+- settings: `%LocalAppData%\NightBloom\settings.json`;
+- logs: `%LocalAppData%\NightBloom\Logs\`.
 
-Au premier lancement, les paramètres et profils de l’ancien dossier `%LocalAppData%\HDRGameSwitcher` sont repris automatiquement, ainsi que le démarrage avec Windows.
+On first launch, settings and profiles from the former `%LocalAppData%\HDRGameSwitcher` folder are imported automatically, together with the start-with-Windows entry.
 
-Les paramètres sont écrits dans un fichier temporaire du même dossier, vidés sur disque puis remplacés atomiquement. Les journaux incluent les démarrages, fermetures, écrans, appels HDR, codes Win32, processus, restaurations et exceptions. Les chemins complets des jeux ne sont pas recopiés dans les journaux.
+Settings are written to a temporary file in the same folder, flushed to disk and then atomically replaced. Logs include starts, shutdowns, displays, HDR calls, Win32 codes, processes, restores and exceptions. Full game paths are not copied into the logs.
 
-Le démarrage automatique utilise uniquement `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, puis relit la valeur pour confirmer le résultat. Aucun privilège administrateur n’est demandé.
+Automatic startup only uses `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, then reads the value back to confirm the result. No administrator privilege is requested.
 
-## Limites connues
+## Known limitations
 
-- Sous Windows 11 antérieur à 24H2, l’ancienne API expose « couleur avancée » et peut confondre un écran WCG uniquement avec un écran HDR ; l’interface indique le résultat disponible via cette API historique.
-- Une session Bureau à distance ne donne généralement pas accès au contrôle HDR physique. L’application l’indique explicitement et refuse la bascule.
-- Le pilote graphique et l’écran doivent exposer correctement les API CCD. Un code Win32 est journalisé dans le cas contraire.
-- Un jeu très bref qui démarre et se ferme entre deux intervalles de détection peut ne pas être vu.
-- L’écran ciblé doit rester connecté. S’il disparaît, la restauration est journalisée comme impossible plutôt que reportée vers un autre écran.
-- L’application n’active ni Auto HDR par application, ni le HDR propre à un jeu, ni une API NVIDIA/AMD.
+- On Windows 11 before 24H2, the legacy API exposes “advanced color” and may confuse a WCG-only display with an HDR display; the interface shows the result available through that legacy API.
+- A Remote Desktop session generally gives no access to physical HDR control. The app says so explicitly and refuses to toggle.
+- The graphics driver and the display must expose the CCD APIs correctly. A Win32 code is logged otherwise.
+- A very short-lived game that starts and exits between two detection intervals may be missed.
+- The target display must stay connected. If it disappears, the restore is logged as impossible rather than redirected to another display.
+- The app does not enable per-app Auto HDR, a game’s own HDR, or any NVIDIA/AMD API.
 
-## Dépannage
+## Troubleshooting
 
-1. Exécuter la commande `--diagnostic` et vérifier le build Windows et l’API sélectionnée.
-2. Vérifier dans **Paramètres Windows > Système > Affichage > HDR** que le moniteur annonce la prise en charge HDR.
-3. Désactiver une session Bureau à distance et tester dans la session locale de la machine.
-4. Mettre à jour le pilote graphique depuis son fournisseur si `DisplayConfigGetDeviceInfo` renvoie une erreur.
-5. Ouvrir les journaux depuis la page Réglages et relever le code Win32 exact.
-6. Si le raccourci est indisponible, en choisir un autre : une autre application l’a probablement enregistré.
-7. Si un profil affiche « Introuvable », sélectionner à nouveau son `.exe`. S’il affiche « Inaccessible », éviter d’avoir plusieurs profils partageant le même nom de fichier.
+1. Run the `--diagnostic` command and check the Windows build and the selected API.
+2. In **Windows Settings > System > Display > HDR**, check that the monitor reports HDR support.
+3. Leave any Remote Desktop session and test in the machine’s local session.
+4. Update the graphics driver from its vendor if `DisplayConfigGetDeviceInfo` returns an error.
+5. Open the logs from the Settings page and note the exact Win32 code.
+6. If the shortcut is unavailable, pick another one: another app has probably registered it.
+7. If a profile shows “Not found”, select its `.exe` again. If it shows “Inaccessible”, avoid having several profiles that share the same file name.
 
-## Validation matérielle recommandée
+## Recommended hardware validation
 
-À effectuer localement sur un PC Windows 11 relié à au moins un écran HDR :
+To run locally on a Windows 11 PC connected to at least one HDR display:
 
-1. Ouvrir **Paramètres Windows > Système > Affichage > HDR** sur le moniteur de test et noter l’état initial.
-2. Lancer `NightBloom.exe --diagnostic` et confirmer le nom, l’identifiant, la compatibilité et l’état annoncés.
-3. Lancer normalement l’application, cliquer **Activer le HDR**, accepter le bref écran noir, puis vérifier que Windows affiche HDR activé.
-4. Cliquer **Désactiver**, puis vérifier l’état Windows et la relecture dans l’application.
-5. Tester **Basculer** avec `Ctrl+Shift+H`, puis avec le menu de la zone de notification.
-6. Ajouter comme profil un exécutable de test, choisir une action contraire à l’état courant et activer la restauration.
-7. Lancer l’exécutable, attendre au plus l’intervalle configuré et vérifier le changement HDR ; le fermer et vérifier la restauration.
-8. Répéter avec deux exécutables et des actions opposées afin de confirmer que le dernier lancé gagne et que le premier reprend la priorité quand le second ferme.
-9. Fermer l’application avec un profil actif via **Quitter** dans la zone de notification et confirmer la restauration.
-10. Tester enfin un moniteur secondaire, puis un débranchement/rebranchement, en contrôlant les journaux.
+1. Open **Windows Settings > System > Display > HDR** for the test monitor and note the initial state.
+2. Run `NightBloom.exe --diagnostic` and confirm the reported name, ID, capability and state.
+3. Start the app normally, click **Turn HDR on**, accept the brief black screen, then check that Windows shows HDR on.
+4. Turn it off, then check the Windows state and the value read back in the app.
+5. Test toggling with `Ctrl+Shift+H`, then from the notification-area menu.
+6. Add a test executable as a profile, choose the action opposite to the current state and enable restore.
+7. Start the executable, wait at most the configured interval and check the HDR change; close it and check the restore.
+8. Repeat with two executables and opposite actions to confirm that the last one started wins and that the first one takes priority again when the second closes.
+9. Close the app with a profile running via **Quit** in the notification area and confirm the restore.
+10. Finally test a secondary monitor, then an unplug/replug, checking the logs.
 
-## Références Windows
+## Windows references
 
 - [DisplayConfigGetDeviceInfo](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-displayconfiggetdeviceinfo)
 - [DisplayConfigSetDeviceInfo](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-displayconfigsetdeviceinfo)
 - [DISPLAYCONFIG_DEVICE_INFO_TYPE](https://learn.microsoft.com/windows/win32/api/wingdi/ne-wingdi-displayconfig_device_info_type)
 - [QueryDisplayConfig](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-querydisplayconfig)
 
-## Licence
+## License
 
-Code du projet fourni sans dépendance tierce à l’exécution. Les icônes proviennent de [Lucide](https://lucide.dev) (licence ISC). Ajouter la licence de distribution souhaitée avant publication publique.
+Project code shipped with no third-party runtime dependency. Icons come from [Lucide](https://lucide.dev) (ISC license). Add the desired distribution license before a public release.
