@@ -1,0 +1,158 @@
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Threading;
+using NightBloom.Localization;
+using NightBloom.Models;
+using NightBloom.Services;
+
+namespace NightBloom;
+
+public partial class App : System.Windows.Application
+{
+    private readonly CancellationTokenSource _lifetime = new();
+    private FileLogger? _logger;
+    private GameProcessMonitor? _monitor;
+    private ProfileExecutionCoordinator? _coordinator;
+    private TrayIconService? _tray;
+    private MainWindow? _window;
+    private bool _shuttingDown;
+
+    protected override async void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        Loc.Apply(Loc.DefaultLanguage);
+        AppPaths.MigrateLegacyData();
+        _logger = new FileLogger();
+        _logger.Info("Démarrage de NightBloom.");
+        DispatcherUnhandledException += OnDispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += (_, args) => _logger.LogError("Exception non gérée du domaine.", args.ExceptionObject as Exception);
+        TaskScheduler.UnobservedTaskException += (_, args) => { _logger.LogError("Exception de tâche non observée.", args.Exception); args.SetObserved(); };
+
+        try
+        {
+            var hdr = new HdrService(_logger);
+            var displayService = new DisplayService(hdr, _logger);
+            if (e.Args.Any(x => string.Equals(x, "--diagnostic", StringComparison.OrdinalIgnoreCase)))
+            {
+                AttachParentConsole();
+                Console.WriteLine(await new DiagnosticService(hdr, displayService).RunAsync(_lifetime.Token));
+                Shutdown(0);
+                return;
+            }
+
+            var settingsService = new SettingsService(_logger);
+            var settings = await settingsService.LoadAsync(_lifetime.Token);
+            Loc.Apply(settings.Language);
+            var startup = new StartupService(_logger);
+            startup.MigrateLegacyEntry();
+            settings.StartWithWindows = startup.IsEnabled();
+            _coordinator = new ProfileExecutionCoordinator(hdr, displayService, _logger);
+            _coordinator.HdrChanged += OnAutomaticHdrChanged;
+            _monitor = new GameProcessMonitor(new SystemProcessSnapshotProvider(), _logger);
+            _monitor.ProcessChanged += OnGameProcessChanged;
+            _window = new MainWindow(settings, settingsService, startup, displayService, hdr, _logger);
+            _window.QuitRequested += async (_, _) => await ShutdownGracefullyAsync();
+            _window.MonitorRestartRequested += async (_, _) => await RestartMonitorAsync(settings);
+            _window.HdrChanged += (_, args) => _tray?.ShowHdrNotification(args.Display, args.Result);
+            _tray = new TrayIconService(_window, displayService, hdr, settings, _logger, async () => await ShutdownGracefullyAsync());
+            await _monitor.StartAsync(settings.GameProfiles, TimeSpan.FromSeconds(settings.GameDetectionIntervalSeconds), _lifetime.Token);
+
+            var minimizedArgument = e.Args.Any(x => string.Equals(x, "--minimized", StringComparison.OrdinalIgnoreCase));
+            if (!settings.StartMinimized && !minimizedArgument) _window.Show();
+            else _window.Hide();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("Échec du démarrage.", ex);
+            System.Windows.MessageBox.Show($"{Loc.T("App.StartupFailed")}\n\n{ex.Message}\n\n{Loc.T("App.SeeLogs")}",
+                Loc.T("App.StartupErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+        }
+    }
+
+    private async void OnGameProcessChanged(object? sender, GameProcessChangedEventArgs e)
+    {
+        if (_coordinator is null) return;
+        try
+        {
+            if (e.IsRunning) await _coordinator.GameStartedAsync(e.Profile, _lifetime.Token);
+            else await _coordinator.GameStoppedAsync(e.Profile, _lifetime.Token);
+        }
+        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
+        catch (Exception ex) { _logger?.LogError($"Erreur de traitement du profil '{e.Profile.DisplayName}'.", ex); }
+    }
+
+    private async void OnAutomaticHdrChanged(object? sender, HdrChangedEventArgs e)
+    {
+        if (_shuttingDown) return;
+        try
+        {
+            await Dispatcher.InvokeAsync(() => _tray?.ShowHdrNotification(e.Display, e.Result));
+            if (_window?.IsVisible == true)
+            {
+                var refresh = Dispatcher.InvokeAsync(_window.RefreshDisplaysAsync);
+                await refresh.Task.Unwrap();
+            }
+        }
+        catch (Exception ex) { _logger?.LogError("Impossible d’actualiser l’interface après un changement HDR automatique.", ex); }
+    }
+
+    private async Task RestartMonitorAsync(AppSettings settings)
+    {
+        if (_monitor is null) return;
+        await _monitor.StopAsync();
+        await _monitor.StartAsync(settings.GameProfiles, TimeSpan.FromSeconds(settings.GameDetectionIntervalSeconds), _lifetime.Token);
+    }
+
+    private async Task ShutdownGracefullyAsync()
+    {
+        if (_shuttingDown) return;
+        _shuttingDown = true;
+        try
+        {
+            if (_monitor is not null) await _monitor.StopAsync();
+            if (_window is not null) await _window.PersistAsync();
+            if (_coordinator is not null) await _coordinator.RestoreAllAsync(CancellationToken.None);
+        }
+        catch (Exception ex) { _logger?.LogError("Erreur pendant la restauration de fermeture.", ex); }
+        finally
+        {
+            _lifetime.Cancel();
+            _tray?.Dispose();
+            _window?.AllowClose();
+            _logger?.Info("Fermeture de NightBloom.");
+            Shutdown(0);
+        }
+    }
+
+    private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    {
+        _logger?.LogError("Exception WPF non gérée.", e.Exception);
+        System.Windows.MessageBox.Show($"{Loc.T("App.Unexpected")}\n\n{e.Exception.Message}", "NightBloom", MessageBoxButton.OK, MessageBoxImage.Error);
+        e.Handled = true;
+    }
+
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+    {
+        try
+        {
+            _monitor?.StopAsync().GetAwaiter().GetResult();
+            _coordinator?.RestoreAllAsync(CancellationToken.None).GetAwaiter().GetResult();
+            _logger?.Info($"Fin de session Windows ({e.ReasonSessionEnding}); restauration terminée.");
+        }
+        catch (Exception ex) { _logger?.LogError("Échec de la restauration pendant la fin de session Windows.", ex); }
+        _tray?.Dispose();
+        _window?.ReleaseHotkey();
+        base.OnSessionEnding(e);
+    }
+
+    private static void AttachParentConsole()
+    {
+        if (!AttachConsole(0xFFFFFFFF)) return;
+        try { Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true }); } catch (IOException) { }
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool AttachConsole(uint processId);
+}

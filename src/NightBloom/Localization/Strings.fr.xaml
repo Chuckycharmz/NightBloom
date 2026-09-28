@@ -1,0 +1,236 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--  Français. Toute clé ajoutée ici doit aussi exister dans Strings.en.xaml.  -->
+
+    <!--  Commun  -->
+    <sys:String x:Key="Common.Cancel">Annuler</sys:String>
+    <sys:String x:Key="Common.Edit">Modifier</sys:String>
+    <sys:String x:Key="Common.Delete">Supprimer</sys:String>
+    <sys:String x:Key="App.Version">Version {0}</sys:String>
+    <sys:String x:Key="App.StartupFailed">NightBloom n’a pas pu démarrer.</sys:String>
+    <sys:String x:Key="App.SeeLogs">Consultez les journaux dans %LocalAppData%\NightBloom\Logs.</sys:String>
+    <sys:String x:Key="App.StartupErrorTitle">Erreur de démarrage</sys:String>
+    <sys:String x:Key="App.Unexpected">Une erreur inattendue est survenue.</sys:String>
+
+    <!--  Barre latérale  -->
+    <sys:String x:Key="Brand.Tagline">Le HDR qui suit vos jeux</sys:String>
+    <sys:String x:Key="Nav.Header">NAVIGATION</sys:String>
+    <sys:String x:Key="Nav.Screens">Écrans</sys:String>
+    <sys:String x:Key="Nav.ScreensTip">Écrans (Ctrl+1)</sys:String>
+    <sys:String x:Key="Nav.Games">Jeux</sys:String>
+    <sys:String x:Key="Nav.GamesTip">Jeux (Ctrl+2)</sys:String>
+    <sys:String x:Key="Nav.Settings">Réglages</sys:String>
+    <sys:String x:Key="Nav.SettingsTip">Réglages (Ctrl+3)</sys:String>
+    <sys:String x:Key="Quick.Title">Commande rapide</sys:String>
+    <sys:String x:Key="Quick.DisplayPrefix" xml:space="preserve">Écran : </sys:String>
+    <sys:String x:Key="Quick.ToggleTip">Basculer le HDR maintenant</sys:String>
+    <sys:String x:Key="Quick.ToggleA11y">Basculer le HDR de l’écran par défaut</sys:String>
+    <sys:String x:Key="Summary.NoDisplay">aucun</sys:String>
+    <sys:String x:Key="Summary.NoGame">Aucun</sys:String>
+
+    <!--  Page Écrans  -->
+    <sys:String x:Key="Screens.Subtitle">Activez le HDR écran par écran. L’état affiché est celui que Windows confirme réellement.</sys:String>
+    <sys:String x:Key="Screens.Identify">Identifier</sys:String>
+    <sys:String x:Key="Screens.IdentifyTip">Afficher un numéro sur chaque écran</sys:String>
+    <sys:String x:Key="Screens.RefreshTip">Relire l’état HDR (F5)</sys:String>
+    <sys:String x:Key="Screens.RefreshA11y">Actualiser les écrans</sys:String>
+    <sys:String x:Key="Screens.FlickerWarning">L’écran peut s’éteindre ou clignoter une seconde pendant une bascule HDR : c’est le comportement normal de Windows.</sys:String>
+    <sys:String x:Key="Screens.DismissA11y">Masquer cet avertissement</sys:String>
+    <sys:String x:Key="Screens.DismissTip">Ne plus afficher</sys:String>
+    <sys:String x:Key="Stats.ActiveDisplays">Écrans actifs</sys:String>
+    <sys:String x:Key="Stats.HdrOn">HDR activé</sys:String>
+    <sys:String x:Key="Stats.WatchedGames">Jeux surveillés</sys:String>
+    <sys:String x:Key="Stats.InGame">En jeu</sys:String>
+    <sys:String x:Key="Badge.Primary">PRINCIPAL</sys:String>
+    <sys:String x:Key="Badge.Shortcut">RACCOURCI</sys:String>
+    <sys:String x:Key="Display.ShortcutTip">Écran piloté par le raccourci global</sys:String>
+    <sys:String x:Key="Display.SetDefaultTip">Piloter cet écran avec le raccourci global</sys:String>
+    <sys:String x:Key="Display.Connection">Connexion : {0}</sys:String>
+    <sys:String x:Key="Display.Output">Sortie Windows : {0}</sys:String>
+    <sys:String x:Key="Display.Fallback">Moniteur {0}</sys:String>
+    <sys:String x:Key="Connection.DisplayPortInternal">DisplayPort interne</sys:String>
+    <sys:String x:Key="Connection.Internal">Écran interne</sys:String>
+    <sys:String x:Key="Connection.Virtual">Écran virtuel</sys:String>
+    <sys:String x:Key="A11y.SetDefault">Définir {0} comme écran du raccourci</sys:String>
+    <sys:String x:Key="A11y.Hdr">HDR sur {0}</sys:String>
+    <sys:String x:Key="Screens.EmptyTitle">Aucun écran disponible</sys:String>
+    <sys:String x:Key="Screens.EmptyText">Vérifiez que vos écrans sont connectés dans une session Windows locale, puis relancez la détection.</sys:String>
+    <sys:String x:Key="Screens.Retry">Relancer la détection</sys:String>
+    <sys:String x:Key="Identify.Shortcut">Écran du raccourci</sys:String>
+    <sys:String x:Key="Identify.Detected">Écran détecté</sys:String>
+
+    <!--  État des écrans  -->
+    <sys:String x:Key="Capability.Supported">Compatible HDR</sys:String>
+    <sys:String x:Key="Capability.Unsupported">Non compatible HDR</sys:String>
+    <sys:String x:Key="Capability.Unknown">Compatibilité inconnue</sys:String>
+    <sys:String x:Key="State.Enabled">HDR activé</sys:String>
+    <sys:String x:Key="State.Disabled">HDR désactivé</sys:String>
+    <sys:String x:Key="State.AccessDenied">Accès refusé</sys:String>
+    <sys:String x:Key="State.Remote">Indisponible en session distante</sys:String>
+    <sys:String x:Key="State.Error">Erreur</sys:String>
+    <sys:String x:Key="State.Unknown">État inconnu</sys:String>
+    <sys:String x:Key="Blocked.Unsupported">Cet écran ne prend pas en charge le HDR.</sys:String>
+    <sys:String x:Key="Blocked.AccessDenied">Windows a refusé l’accès au réglage HDR de cet écran.</sys:String>
+    <sys:String x:Key="Blocked.Remote">Le HDR n’est pas pilotable dans une session Bureau à distance.</sys:String>
+    <sys:String x:Key="Blocked.ReadError">Windows n’a pas pu lire l’état HDR de cet écran.</sys:String>
+    <sys:String x:Key="Blocked.Unavailable">État HDR indisponible pour le moment.</sys:String>
+    <sys:String x:Key="Hdr.RemoteSession">Le contrôle HDR n’est pas disponible dans cette session Bureau à distance.</sys:String>
+    <sys:String x:Key="Hdr.RemoteQuery">Session Bureau à distance non compatible.</sys:String>
+    <sys:String x:Key="Hdr.Unverified">État non vérifié.</sys:String>
+    <sys:String x:Key="Hdr.NotConfirmed">Windows n’a pas confirmé l’état HDR demandé ; état relu : {0}.</sys:String>
+
+    <!--  Page Jeux  -->
+    <sys:String x:Key="Games.Subtitle">Le HDR s’adapte au lancement de chaque jeu, puis votre réglage d’origine est restauré.</sys:String>
+    <sys:String x:Key="Games.Add">Ajouter un jeu</sys:String>
+    <sys:String x:Key="Games.AddTip">Ajouter un jeu (Ctrl+N)</sys:String>
+    <sys:String x:Key="Games.TargetTip">Écran ciblé</sys:String>
+    <sys:String x:Key="Games.ActionTip">Action au lancement du jeu</sys:String>
+    <sys:String x:Key="Games.RestoreTip">L’état HDR d’origine est restauré à la fermeture du jeu</sys:String>
+    <sys:String x:Key="Games.RestoreChip">Restauration</sys:String>
+    <sys:String x:Key="Games.Watch">Surveiller ce jeu</sys:String>
+    <sys:String x:Key="Games.Paused">En pause</sys:String>
+    <sys:String x:Key="Games.DropTip">Astuce : glissez un fichier .exe dans la fenêtre pour ajouter un jeu.</sys:String>
+    <sys:String x:Key="Games.EmptyTitle">Ajoutez votre premier jeu</sys:String>
+    <sys:String x:Key="Games.EmptyText">Glissez son fichier .exe ici, ou choisissez-le : NightBloom appliquera l’action HDR voulue à chaque lancement.</sys:String>
+    <sys:String x:Key="Games.Choose">Choisir un jeu…</sys:String>
+    <sys:String x:Key="Games.EmptyHint">Vous pourrez modifier ou mettre en pause le profil à tout moment.</sys:String>
+    <sys:String x:Key="A11y.Watch">Surveiller {0}</sys:String>
+    <sys:String x:Key="A11y.Edit">Modifier {0}</sys:String>
+    <sys:String x:Key="A11y.Delete">Supprimer {0}</sys:String>
+    <sys:String x:Key="Monitor.None">Aucun écran</sys:String>
+    <sys:String x:Key="Monitor.Disconnected">Écran déconnecté</sys:String>
+    <sys:String x:Key="Runtime.Running">En cours d’exécution</sys:String>
+    <sys:String x:Key="Runtime.Missing">Introuvable</sys:String>
+    <sys:String x:Key="Runtime.Inaccessible">Inaccessible</sys:String>
+    <sys:String x:Key="Runtime.Stopped">Arrêté</sys:String>
+    <sys:String x:Key="Action.Enable">Activer le HDR</sys:String>
+    <sys:String x:Key="Action.Disable">Désactiver le HDR</sys:String>
+    <sys:String x:Key="Action.NoChange">Ne rien modifier</sys:String>
+    <sys:String x:Key="Drop.Title">Déposez le jeu pour créer son profil</sys:String>
+    <sys:String x:Key="Drop.Hint">Fichiers .exe uniquement</sys:String>
+    <sys:String x:Key="Picker.Title">Sélectionner le jeu</sys:String>
+    <sys:String x:Key="Picker.Filter">Applications Windows (*.exe)|*.exe</sys:String>
+
+    <!--  Page Réglages  -->
+    <sys:String x:Key="Settings.Subtitle">Vos modifications sont enregistrées automatiquement.</sys:String>
+    <sys:String x:Key="Settings.Saved">Enregistré</sys:String>
+    <sys:String x:Key="Settings.SectionStartup">Démarrage et fenêtre</sys:String>
+    <sys:String x:Key="Settings.StartWithWindows">Démarrer avec Windows</sys:String>
+    <sys:String x:Key="Settings.StartWithWindowsDesc">NightBloom se lance discrètement à l’ouverture de session.</sys:String>
+    <sys:String x:Key="Settings.StartMinimized">Démarrer réduit</sys:String>
+    <sys:String x:Key="Settings.StartMinimizedDesc">La fenêtre reste masquée au lancement ; NightBloom reste accessible depuis la zone de notification.</sys:String>
+    <sys:String x:Key="Settings.MinimizeToTray">Réduire dans la zone de notification</sys:String>
+    <sys:String x:Key="Settings.MinimizeToTrayDesc">Le bouton de réduction masque la fenêtre de la barre des tâches.</sys:String>
+    <sys:String x:Key="Settings.CloseToTray">Fermer vers la zone de notification</sys:String>
+    <sys:String x:Key="Settings.CloseToTrayDesc">La croix masque la fenêtre au lieu de quitter : vos profils restent surveillés.</sys:String>
+    <sys:String x:Key="Settings.Interval">Intervalle de détection</sys:String>
+    <sys:String x:Key="Settings.IntervalDesc">Un intervalle court réagit plus vite ; 3 secondes conviennent à la plupart des PC.</sys:String>
+    <sys:String x:Key="Settings.IntervalA11y">Intervalle de détection en secondes</sys:String>
+    <sys:String x:Key="Settings.Notifications">Notifications</sys:String>
+    <sys:String x:Key="Settings.NotificationsDesc">Affiche une notification Windows lorsqu’un profil ou la zone de notification change le HDR.</sys:String>
+    <sys:String x:Key="Settings.NotificationsA11y">Afficher les changements HDR</sys:String>
+    <sys:String x:Key="Settings.Hotkey">Raccourci global</sys:String>
+    <sys:String x:Key="Settings.HotkeyDesc">Bascule le HDR de l’écran du raccourci, même lorsque la fenêtre est masquée. Cliquez puis tapez la combinaison.</sys:String>
+    <sys:String x:Key="Settings.HotkeyDisplay">Écran du raccourci</sys:String>
+    <sys:String x:Key="Settings.HotkeyDisplayDesc">Également proposé par défaut pour les nouveaux jeux.</sys:String>
+    <sys:String x:Key="Settings.SectionInterface">Interface</sys:String>
+    <sys:String x:Key="Settings.Language">Langue</sys:String>
+    <sys:String x:Key="Settings.LanguageDesc">Langue de l’interface de NightBloom.</sys:String>
+    <sys:String x:Key="Settings.FlickerWarning">Avertissement de clignotement</sys:String>
+    <sys:String x:Key="Settings.FlickerWarningDesc">Rappel affiché au-dessus de vos écrans.</sys:String>
+    <sys:String x:Key="Settings.FlickerWarningA11y">Afficher l’avertissement de clignotement</sys:String>
+    <sys:String x:Key="Settings.SectionMaintenance">Maintenance</sys:String>
+    <sys:String x:Key="Settings.Logs">Journaux</sys:String>
+    <sys:String x:Key="Settings.LogsDesc">Le détail des opérations et des erreurs, utile en cas de souci.</sys:String>
+    <sys:String x:Key="Settings.OpenFolder">Ouvrir le dossier</sys:String>
+    <sys:String x:Key="Settings.Reset">Réinitialiser</sys:String>
+    <sys:String x:Key="Settings.ResetDesc">Restaure les réglages d’origine et supprime tous les profils de jeux.</sys:String>
+    <sys:String x:Key="Settings.SectionAbout">À propos</sys:String>
+    <sys:String x:Key="About.Icons">Icônes Lucide (licence ISC).</sys:String>
+    <sys:String x:Key="Footer.Shortcuts">F5 actualiser  ·  Ctrl+N ajouter un jeu  ·  Ctrl+1-3 naviguer</sys:String>
+
+    <!--  Raccourci global  -->
+    <sys:String x:Key="Hotkey.Capture">Appuyez sur la combinaison…</sys:String>
+    <sys:String x:Key="Hotkey.Active">Actif : {0}</sys:String>
+    <sys:String x:Key="Hotkey.Unavailable">Raccourci indisponible.</sys:String>
+    <sys:String x:Key="Hotkey.InUse">Le raccourci est déjà utilisé par une autre application ou refusé par Windows.</sys:String>
+    <sys:String x:Key="Hotkey.Format">Format attendu : Ctrl+Shift+H.</sys:String>
+    <sys:String x:Key="Hotkey.UnknownModifier">Modificateur inconnu : {0}.</sys:String>
+    <sys:String x:Key="Hotkey.UnknownKey">Touche inconnue : {0}.</sys:String>
+    <sys:String x:Key="Hotkey.NeedModifier">Ajoutez au moins un modificateur (Ctrl, Shift, Alt ou Win).</sys:String>
+
+    <!--  Barre d'état  -->
+    <sys:String x:Key="Status.Ready">Prêt.</sys:String>
+    <sys:String x:Key="Status.Detecting">Détection des écrans…</sys:String>
+    <sys:String x:Key="Status.NoDisplayDetected">Aucun écran actif détecté.</sys:String>
+    <sys:String x:Key="Status.DisplaysDetected">{0} écran(s) actif(s) détecté(s).</sys:String>
+    <sys:String x:Key="Status.DetectionError">Erreur de détection : {0}</sys:String>
+    <sys:String x:Key="Status.NoDisplayToControl">Aucun écran à contrôler.</sys:String>
+    <sys:String x:Key="Status.Blocked">{0} : {1}</sys:String>
+    <sys:String x:Key="Status.Enabling">Activation du HDR sur {0}…</sys:String>
+    <sys:String x:Key="Status.Disabling">Désactivation du HDR sur {0}…</sys:String>
+    <sys:String x:Key="Status.HdrResult">{0} : {1}.</sys:String>
+    <sys:String x:Key="Status.HdrFailed">Échec sur {0} : {1} (code {2}).</sys:String>
+    <sys:String x:Key="Status.Error">Erreur : {0}</sys:String>
+    <sys:String x:Key="Status.AlreadyConfigured">« {0} » est déjà configuré : ouverture du profil.</sys:String>
+    <sys:String x:Key="Status.ProfileAdded">Profil « {0} » ajouté.</sys:String>
+    <sys:String x:Key="Status.ProfileUpdated">Profil « {0} » mis à jour.</sys:String>
+    <sys:String x:Key="Status.ProfileDeleted">Profil « {0} » supprimé.</sys:String>
+    <sys:String x:Key="Status.SettingsReset">Réglages réinitialisés.</sys:String>
+    <sys:String x:Key="Status.SaveFailed">Échec de l’enregistrement : {0}</sys:String>
+    <sys:String x:Key="Status.StillRunning">NightBloom continue dans la zone de notification.</sys:String>
+
+    <!--  Confirmations  -->
+    <sys:String x:Key="Confirm.DeleteTitle">Supprimer ce jeu ?</sys:String>
+    <sys:String x:Key="Confirm.DeleteText">Le profil « {0} » ne sera plus surveillé. Le HDR de vos écrans n’est pas modifié.</sys:String>
+    <sys:String x:Key="Confirm.ResetTitle">Tout réinitialiser ?</sys:String>
+    <sys:String x:Key="Confirm.ResetText">Tous les réglages reviendront à leur valeur d’origine et vos profils de jeux seront supprimés.</sys:String>
+
+    <!--  Profil de jeu  -->
+    <sys:String x:Key="Profile.New">Nouveau jeu</sys:String>
+    <sys:String x:Key="Profile.EditTitle">Modifier « {0} »</sys:String>
+    <sys:String x:Key="Profile.Add">Ajouter le jeu</sys:String>
+    <sys:String x:Key="Profile.Save">Enregistrer</sys:String>
+    <sys:String x:Key="Profile.Subtitle">Choisissez l’écran et ce que NightBloom doit faire quand ce jeu démarre.</sys:String>
+    <sys:String x:Key="Profile.SectionGame">Jeu</sys:String>
+    <sys:String x:Key="Profile.Name">Nom affiché</sys:String>
+    <sys:String x:Key="Profile.NameA11y">Nom affiché du jeu</sys:String>
+    <sys:String x:Key="Profile.Exe">Fichier exécutable</sys:String>
+    <sys:String x:Key="Profile.ExeA11y">Chemin de l’exécutable</sys:String>
+    <sys:String x:Key="Profile.BrowseA11y">Parcourir</sys:String>
+    <sys:String x:Key="Profile.Browse">Parcourir…</sys:String>
+    <sys:String x:Key="Profile.ExeHint">Le chemin complet permet de distinguer deux jeux portant le même nom.</sys:String>
+    <sys:String x:Key="Profile.SectionDisplay">Écran concerné</sys:String>
+    <sys:String x:Key="Profile.SectionLaunch">Au lancement du jeu</sys:String>
+    <sys:String x:Key="Profile.EnableDesc">Couleurs et luminosité étendues pour les jeux HDR.</sys:String>
+    <sys:String x:Key="Profile.DisableDesc">Pour les jeux SDR qui paraissent délavés en HDR.</sys:String>
+    <sys:String x:Key="Profile.NoChangeDesc">Le jeu est suivi sans toucher au HDR.</sys:String>
+    <sys:String x:Key="Profile.SectionOptions">Options</sys:String>
+    <sys:String x:Key="Profile.Restore">Restaurer l’état HDR à la fermeture</sys:String>
+    <sys:String x:Key="Profile.RestoreDesc">Recommandé : votre bureau retrouve automatiquement son réglage d’origine.</sys:String>
+    <sys:String x:Key="Profile.RestoreA11y">Restaurer l’état HDR précédent à la fermeture</sys:String>
+    <sys:String x:Key="Profile.WatchDesc">Un profil en pause reste enregistré mais n’est plus surveillé.</sys:String>
+    <sys:String x:Key="Profile.WatchA11y">Activer ce profil</sys:String>
+    <sys:String x:Key="Profile.Footer">Seul le HDR global de Windows est modifié.</sys:String>
+    <sys:String x:Key="Validation.NameRequired">Le nom du jeu est obligatoire.</sys:String>
+    <sys:String x:Key="Validation.PathRequired">Le chemin de l’exécutable est obligatoire.</sys:String>
+    <sys:String x:Key="Validation.ExeExtension">Le fichier sélectionné doit avoir l’extension .exe.</sys:String>
+    <sys:String x:Key="Validation.PathAbsolute">Le chemin de l’exécutable doit être absolu.</sys:String>
+    <sys:String x:Key="Validation.FileMissing">Le fichier exécutable est introuvable.</sys:String>
+    <sys:String x:Key="Validation.MonitorRequired">Un moniteur doit être sélectionné.</sys:String>
+
+    <!--  Zone de notification  -->
+    <sys:String x:Key="Tray.Loading">Chargement de l’état HDR…</sys:String>
+    <sys:String x:Key="Tray.Failed">Échec sur {0} : {1}</sys:String>
+    <sys:String x:Key="Tray.Unavailable">État HDR indisponible</sys:String>
+    <sys:String x:Key="Tray.NoMonitor">Aucun moniteur actif</sys:String>
+    <sys:String x:Key="Tray.Toggle">Basculer le HDR</sys:String>
+    <sys:String x:Key="Tray.Monitors">Moniteurs</sys:String>
+    <sys:String x:Key="Tray.On">Activer</sys:String>
+    <sys:String x:Key="Tray.Off">Désactiver</sys:String>
+    <sys:String x:Key="Tray.Switch">Basculer</sys:String>
+    <sys:String x:Key="Tray.Open">Ouvrir NightBloom</sys:String>
+    <sys:String x:Key="Tray.Quit">Quitter</sys:String>
+</ResourceDictionary>
