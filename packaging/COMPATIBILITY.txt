@@ -1,4 +1,4 @@
-NIGHTBLOOM 2.0.0 — COMPATIBILITY
+NIGHTBLOOM 2.0.1 — COMPATIBILITY
 ================================
 
 TARGET SYSTEM
@@ -29,6 +29,6 @@ color together. A WCG-only display may therefore be reported as advanced-color
 capable without the HDR distinction being as precise as on 24H2.
 
 SIGNATURE
-This 2.0.0 release is not digitally signed. No self-signed, test or untrusted
+This 2.0.1 release is not digitally signed. No self-signed, test or untrusted
 certificate is applied. Verify SHA256SUMS.txt and always get the package from a
 trusted source.

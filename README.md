@@ -93,7 +93,7 @@ The full pipeline can be run with:
 .\scripts\build.ps1
 ```
 
-It also creates the verified portable package `artifacts\package\NightBloom-v2.0.0-win-x64.zip`.
+It also creates the verified portable package `artifacts\package\NightBloom-v2.0.1-win-x64.zip`.
 
 ## Self-contained publish
 
@@ -110,12 +110,12 @@ The final executable is `artifacts/publish/win-x64/NightBloom.exe`. It can be co
 The distributable package can also be produced on its own with:
 
 ```powershell
-.\scripts\package-portable.ps1 -Version 2.0.0
+.\scripts\package-portable.ps1 -Version 2.0.1
 ```
 
-This standalone command publishes the executable to `artifacts\publish\v2.0.0\win-x64`. The ZIP contains only `NightBloom.exe`, `README-user.md`, `COMPATIBILITY.txt` and `SHA256SUMS.txt`. The script then extracts the ZIP to a temporary folder, checks its file list, rejects development file extensions, verifies every SHA-256 checksum and runs the diagnostics from the extracted copy. The temporary folder is deleted after verification.
+This standalone command publishes the executable to `artifacts\publish\v2.0.1\win-x64`. The ZIP contains only `NightBloom.exe`, `README-user.md`, `COMPATIBILITY.txt` and `SHA256SUMS.txt`. The script then extracts the ZIP to a temporary folder, checks its file list, rejects development file extensions, verifies every SHA-256 checksum and runs the diagnostics from the extracted copy. The temporary folder is deleted after verification.
 
-Release 2.0.0 is deliberately **unsigned**. No self-signed, test or untrusted certificate is used, so a SmartScreen warning is possible until a reputation or a trusted signature is available.
+Release 2.0.1 is deliberately **unsigned**. No self-signed, test or untrusted certificate is used, so a SmartScreen warning is possible until a reputation or a trusted signature is available.
 
 ## HDR APIs and compatibility
 

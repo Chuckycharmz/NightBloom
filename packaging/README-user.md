@@ -1,4 +1,4 @@
-# NightBloom 2.0.0 — Quick guide
+# NightBloom 2.0.1 — Quick guide
 
 NightBloom (formerly HDR Game Switcher) controls the Windows global HDR setting for each monitor and can turn it on or off automatically when a configured game starts.
 

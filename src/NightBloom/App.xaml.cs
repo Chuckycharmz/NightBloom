@@ -9,12 +9,18 @@ namespace NightBloom;
 
 public partial class App : System.Windows.Application
 {
+    private const string InstanceMutexName = @"Local\NightBloom.SingleInstance";
+    private const string ActivateEventName = @"Local\NightBloom.Activate";
+
     private readonly CancellationTokenSource _lifetime = new();
     private FileLogger? _logger;
     private GameProcessMonitor? _monitor;
     private ProfileExecutionCoordinator? _coordinator;
     private TrayIconService? _tray;
     private MainWindow? _window;
+    private Mutex? _instanceMutex;
+    private EventWaitHandle? _activateSignal;
+    private RegisteredWaitHandle? _activateRegistration;
     private bool _shuttingDown;
 
     protected override async void OnStartup(StartupEventArgs e)
@@ -40,6 +46,14 @@ public partial class App : System.Windows.Application
                 return;
             }
 
+            var minimizedArgument = e.Args.Any(x => string.Equals(x, "--minimized", StringComparison.OrdinalIgnoreCase));
+            if (!TryClaimSingleInstance(activateExisting: !minimizedArgument))
+            {
+                _logger.Info("NightBloom est déjà en cours d’exécution; l’instance existante a été activée.");
+                Shutdown(0);
+                return;
+            }
+
             var settingsService = new SettingsService(_logger);
             var settings = await settingsService.LoadAsync(_lifetime.Token);
             Loc.Apply(settings.Language);
@@ -57,7 +71,6 @@ public partial class App : System.Windows.Application
             _tray = new TrayIconService(_window, displayService, hdr, settings, _logger, async () => await ShutdownGracefullyAsync());
             await _monitor.StartAsync(settings.GameProfiles, TimeSpan.FromSeconds(settings.GameDetectionIntervalSeconds), _lifetime.Token);
 
-            var minimizedArgument = e.Args.Any(x => string.Equals(x, "--minimized", StringComparison.OrdinalIgnoreCase));
             if (!settings.StartMinimized && !minimizedArgument) _window.Show();
             else _window.Hide();
         }
@@ -146,6 +159,40 @@ public partial class App : System.Windows.Application
         base.OnSessionEnding(e);
     }
 
+    /// <summary>Une seule instance par session: un second lancement réaffiche la fenêtre existante puis se ferme.</summary>
+    private bool TryClaimSingleInstance(bool activateExisting)
+    {
+        var mutex = new Mutex(true, InstanceMutexName, out var createdNew);
+        if (!createdNew)
+        {
+            mutex.Dispose();
+            if (activateExisting && EventWaitHandle.TryOpenExisting(ActivateEventName, out var signal))
+            {
+                using (signal)
+                {
+                    // Le processus lancé par l'utilisateur cède son droit de premier plan à l'instance existante.
+                    AllowSetForegroundWindow(AsfwAny);
+                    signal.Set();
+                }
+            }
+            return false;
+        }
+
+        _instanceMutex = mutex;
+        _activateSignal = new EventWaitHandle(false, EventResetMode.AutoReset, ActivateEventName);
+        _activateRegistration = ThreadPool.RegisterWaitForSingleObject(_activateSignal,
+            (_, _) => Dispatcher.InvokeAsync(() => _window?.ActivateFromTray()), null, Timeout.Infinite, false);
+        return true;
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _activateRegistration?.Unregister(null);
+        _activateSignal?.Dispose();
+        _instanceMutex?.Dispose();
+        base.OnExit(e);
+    }
+
     private static void AttachParentConsole()
     {
         if (!AttachConsole(0xFFFFFFFF)) return;
@@ -155,4 +202,10 @@ public partial class App : System.Windows.Application
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool AttachConsole(uint processId);
+
+    private const int AsfwAny = -1;
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool AllowSetForegroundWindow(int processId);
 }
