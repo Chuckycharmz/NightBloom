@@ -221,7 +221,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible d’actualiser les écrans.", ex);
-            SetStatus(Loc.F("Status.DetectionError", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.DetectionError"), StatusTone.Negative);
         }
         finally
         {
@@ -310,7 +310,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Erreur pendant le changement HDR manuel.", ex);
-            SetStatus(Loc.F("Status.Error", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.Error"), StatusTone.Negative);
             display.Update(display.Model);
         }
         finally
@@ -370,7 +370,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible d’ajouter le profil.", ex);
-            SetStatus(Loc.F("Status.Error", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.Error"), StatusTone.Negative);
         }
     }
 
@@ -401,7 +401,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible de modifier le profil.", ex);
-            SetStatus(Loc.F("Status.Error", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.Error"), StatusTone.Negative);
         }
     }
 
@@ -439,7 +439,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible d’ouvrir le dossier des journaux.", ex);
-            SetStatus(Loc.F("Status.Error", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.Error"), StatusTone.Negative);
         }
     }
 
@@ -459,7 +459,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible d’afficher la vérification HDR des écrans.", ex);
-            SetStatus(Loc.T("App.Unexpected"), StatusTone.Negative);
+            SetStatus(Loc.T("Status.Error"), StatusTone.Negative);
         }
     }
 
@@ -556,7 +556,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         catch (Exception ex)
         {
             _logger.LogError("Impossible d’enregistrer les paramètres.", ex);
-            SetStatus(Loc.F("Status.SaveFailed", ex.Message), StatusTone.Negative);
+            SetStatus(Loc.T("Status.SaveFailed"), StatusTone.Negative);
         }
     }
 

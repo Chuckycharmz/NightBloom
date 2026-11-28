@@ -189,20 +189,20 @@
     <sys:String x:Key="Status.Detecting">Détection des écrans…</sys:String>
     <sys:String x:Key="Status.NoDisplayDetected">Aucun écran actif détecté.</sys:String>
     <sys:String x:Key="Status.DisplaysDetected">{0} écran(s) actif(s) détecté(s).</sys:String>
-    <sys:String x:Key="Status.DetectionError">Erreur de détection : {0}</sys:String>
+    <sys:String x:Key="Status.DetectionError">Impossible de détecter les écrans. Le détail est dans les journaux (Réglages → Journaux).</sys:String>
     <sys:String x:Key="Status.NoDisplayToControl">Aucun écran à contrôler.</sys:String>
     <sys:String x:Key="Status.Blocked">{0} : {1}</sys:String>
     <sys:String x:Key="Status.Enabling">Activation du HDR sur {0}…</sys:String>
     <sys:String x:Key="Status.Disabling">Désactivation du HDR sur {0}…</sys:String>
     <sys:String x:Key="Status.HdrResult">{0} : {1}.</sys:String>
     <sys:String x:Key="Status.HdrFailed">Échec sur {0} : {1} (code {2}).</sys:String>
-    <sys:String x:Key="Status.Error">Erreur : {0}</sys:String>
+    <sys:String x:Key="Status.Error">Une erreur est survenue. Le détail est dans les journaux (Réglages → Journaux).</sys:String>
     <sys:String x:Key="Status.AlreadyConfigured">« {0} » est déjà configuré : ouverture du profil.</sys:String>
     <sys:String x:Key="Status.ProfileAdded">Profil « {0} » ajouté.</sys:String>
     <sys:String x:Key="Status.ProfileUpdated">Profil « {0} » mis à jour.</sys:String>
     <sys:String x:Key="Status.ProfileDeleted">Profil « {0} » supprimé.</sys:String>
     <sys:String x:Key="Status.SettingsReset">Réglages réinitialisés.</sys:String>
-    <sys:String x:Key="Status.SaveFailed">Échec de l’enregistrement : {0}</sys:String>
+    <sys:String x:Key="Status.SaveFailed">Impossible d’enregistrer les réglages. Le détail est dans les journaux (Réglages → Journaux).</sys:String>
     <sys:String x:Key="Status.StillRunning">NightBloom continue dans la zone de notification.</sys:String>
 
     <!--  Confirmations  -->

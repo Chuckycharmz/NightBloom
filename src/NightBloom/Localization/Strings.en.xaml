@@ -189,20 +189,20 @@
     <sys:String x:Key="Status.Detecting">Detecting displays…</sys:String>
     <sys:String x:Key="Status.NoDisplayDetected">No active display detected.</sys:String>
     <sys:String x:Key="Status.DisplaysDetected">{0} active display(s) detected.</sys:String>
-    <sys:String x:Key="Status.DetectionError">Detection error: {0}</sys:String>
+    <sys:String x:Key="Status.DetectionError">Could not detect the displays. See the logs for details (Settings → Logs).</sys:String>
     <sys:String x:Key="Status.NoDisplayToControl">No display to control.</sys:String>
     <sys:String x:Key="Status.Blocked">{0}: {1}</sys:String>
     <sys:String x:Key="Status.Enabling">Turning HDR on for {0}…</sys:String>
     <sys:String x:Key="Status.Disabling">Turning HDR off for {0}…</sys:String>
     <sys:String x:Key="Status.HdrResult">{0}: {1}.</sys:String>
     <sys:String x:Key="Status.HdrFailed">Failed on {0}: {1} (code {2}).</sys:String>
-    <sys:String x:Key="Status.Error">Error: {0}</sys:String>
+    <sys:String x:Key="Status.Error">An error occurred. See the logs for details (Settings → Logs).</sys:String>
     <sys:String x:Key="Status.AlreadyConfigured">“{0}” is already configured: opening the profile.</sys:String>
     <sys:String x:Key="Status.ProfileAdded">Profile “{0}” added.</sys:String>
     <sys:String x:Key="Status.ProfileUpdated">Profile “{0}” updated.</sys:String>
     <sys:String x:Key="Status.ProfileDeleted">Profile “{0}” deleted.</sys:String>
     <sys:String x:Key="Status.SettingsReset">Settings reset.</sys:String>
-    <sys:String x:Key="Status.SaveFailed">Save failed: {0}</sys:String>
+    <sys:String x:Key="Status.SaveFailed">Could not save the settings. See the logs for details (Settings → Logs).</sys:String>
     <sys:String x:Key="Status.StillRunning">NightBloom keeps running in the notification area.</sys:String>
 
     <!--  Confirmations  -->

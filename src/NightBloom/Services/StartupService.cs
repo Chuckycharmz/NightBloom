@@ -69,9 +69,15 @@ public sealed class StartupService : IStartupService
         }
     }
 
-    /// <summary>L'EXE portable a été déplacé après l'activation : l'entrée existante est réécrite vers l'emplacement actuel.</summary>
+    /// <summary>L'EXE portable a été déplacé après l'activation : l'entrée existante est réécrite vers l'emplacement actuel.
+    /// Jamais depuis une build de développement, pour ne pas détourner l'entrée de l'EXE réellement utilisé.</summary>
     public bool RepairMovedEntry()
     {
+        if (!IsPublishedApp(_executablePath))
+        {
+            _logger.Info("Build de développement : l’entrée de démarrage automatique n’est pas réécrite.");
+            return false;
+        }
         try
         {
             var current = _store.Read(ValueName);
@@ -89,8 +95,19 @@ public sealed class StartupService : IStartupService
 
     public bool IsEnabled() => string.Equals(_store.Read(ValueName), ExpectedCommand, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>EXE publié en fichier unique : hors d'un dossier bin\ et sans NightBloom.dll à côté.</summary>
+    public static bool IsPublishedApp(string executablePath)
+    {
+        var directory = Path.GetDirectoryName(Path.GetFullPath(executablePath)) ?? string.Empty;
+        var inBin = directory.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            .Any(segment => string.Equals(segment, "bin", StringComparison.OrdinalIgnoreCase));
+        return !inBin && !File.Exists(Path.Combine(directory, $"{AppPaths.ProductName}.dll"));
+    }
+
+    /// <summary>N'écrit que si l'état change : une entrée pointant vers une autre copie n'est pas supprimée par simple enregistrement.</summary>
     public void SetEnabled(bool enabled)
     {
+        if (IsEnabled() == enabled) return;
         if (enabled) _store.Write(ValueName, ExpectedCommand);
         else _store.Delete(ValueName);
         if (IsEnabled() != enabled) throw new InvalidOperationException("Windows n’a pas confirmé la modification du démarrage automatique.");

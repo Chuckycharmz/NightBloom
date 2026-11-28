@@ -23,6 +23,7 @@ internal static class Program
         ("DictionariesHaveSameKeys", DictionariesHaveSameKeys),
         ("DiagnosticsFollowLanguage", DiagnosticsFollowLanguage),
         ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved),
+        ("StartupRepairSkippedForDevBuilds", StartupRepairSkippedForDevBuilds),
         ("ReportListsEachDisplay", ReportListsEachDisplay),
         ("ReportHandlesNoCompatibleDisplay", ReportHandlesNoCompatibleDisplay),
         ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce),
@@ -389,6 +390,39 @@ internal static class Program
             var parent = Path.GetDirectoryName(root)!;
             if (Directory.Exists(parent)) Directory.Delete(parent, true);
         }
+        return Task.CompletedTask;
+    }
+
+    private static Task StartupRepairSkippedForDevBuilds()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"));
+        const string installed = "\"C:\\Tools\\NightBloom\\NightBloom.exe\" --minimized";
+        try
+        {
+            // Build de développement : dossier bin\ ou NightBloom.dll à côté de l'EXE (pas un fichier unique publié).
+            var binExe = Path.Combine(root, "src", "NightBloom", "bin", "Debug", "NightBloom.exe");
+            var looseDir = Path.Combine(root, "loose");
+            Directory.CreateDirectory(looseDir);
+            File.WriteAllBytes(Path.Combine(looseDir, "NightBloom.dll"), []);
+            var looseExe = Path.Combine(looseDir, "NightBloom.exe");
+            foreach (var devExe in new[] { binExe, looseExe })
+            {
+                var store = new FakeRunKey();
+                store.Values["NightBloom"] = installed;
+                var service = new StartupService(new TestLogger(), store, devExe);
+                True(!service.RepairMovedEntry(), $"Une build de développement ne doit pas réécrire l’entrée ({devExe}).");
+                service.SetEnabled(false);
+                Equal(installed, store.Values["NightBloom"]);
+                Equal(0, store.WriteCount);
+            }
+
+            var published = Path.Combine(root, "portable", "NightBloom.exe");
+            var publishedStore = new FakeRunKey();
+            publishedStore.Values["NightBloom"] = installed;
+            True(new StartupService(new TestLogger(), publishedStore, published).RepairMovedEntry(), "L’EXE publié doit réparer l’entrée.");
+            Equal($"\"{published}\" --minimized", publishedStore.Values["NightBloom"]);
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         return Task.CompletedTask;
     }
 
