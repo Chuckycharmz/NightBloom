@@ -28,6 +28,12 @@
     <sys:String x:Key="Diag.Error">Error: {0}</sys:String>
     <sys:String x:Key="Diag.DiscoveryError">Discovery error: {0}</sys:String>
 
+    <!--  Guide and license export (command line)  -->
+    <sys:String x:Key="Export.Usage">Usage: NightBloom.exe --export-licenses &lt;folder&gt;</sys:String>
+    <sys:String x:Key="Export.Done">{0} file(s) exported to {1}</sys:String>
+    <sys:String x:Key="Export.Exists">The file already exists: {0}. Nothing was written; choose an empty folder.</sys:String>
+    <sys:String x:Key="Export.Failed">Could not export the licenses to "{0}".</sys:String>
+
     <!--  Sidebar  -->
     <sys:String x:Key="Brand.Tagline">HDR that follows your games</sys:String>
     <sys:String x:Key="Nav.Header">NAVIGATION</sys:String>

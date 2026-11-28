@@ -28,6 +28,12 @@
     <sys:String x:Key="Diag.Error">Erreur : {0}</sys:String>
     <sys:String x:Key="Diag.DiscoveryError">Erreur de découverte : {0}</sys:String>
 
+    <!--  Exportation du guide et des licences (ligne de commande)  -->
+    <sys:String x:Key="Export.Usage">Utilisation : NightBloom.exe --export-licenses &lt;dossier&gt;</sys:String>
+    <sys:String x:Key="Export.Done">{0} fichier(s) exporté(s) dans {1}</sys:String>
+    <sys:String x:Key="Export.Exists">Le fichier existe déjà : {0}. Aucun fichier n’a été écrit; choisissez un dossier vide.</sys:String>
+    <sys:String x:Key="Export.Failed">Impossible d’exporter les licences dans « {0} ».</sys:String>
+
     <!--  Barre latérale  -->
     <sys:String x:Key="Brand.Tagline">Le HDR qui suit vos jeux</sys:String>
     <sys:String x:Key="Nav.Header">NAVIGATION</sys:String>

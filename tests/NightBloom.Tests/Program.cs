@@ -25,7 +25,8 @@ internal static class Program
         ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved),
         ("ReportListsEachDisplay", ReportListsEachDisplay),
         ("ReportHandlesNoCompatibleDisplay", ReportHandlesNoCompatibleDisplay),
-        ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce)
+        ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce),
+        ("ExportLicensesRefusesOverwrite", ExportLicensesRefusesOverwrite)
     ];
 
     private static async Task<int> Main()
@@ -363,6 +364,32 @@ internal static class Program
             True(!FirstRunCheck.TryBegin(reloaded), "Réinitialiser les réglages ne doit pas réafficher la vérification.");
         }
         finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    private static Task ExportLicensesRefusesOverwrite()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"), "notices");
+        try
+        {
+            var assembly = typeof(AppSettings).Assembly;
+            var first = LicenseExporter.Export(assembly, root);
+            True(first.Success, "La première exportation aurait dû réussir.");
+            SequenceEqual(["COMPATIBILITY.txt", "Lucide-LICENSE.txt", "README-user.md", "THIRD-PARTY-NOTICES.txt"],
+                Directory.GetFiles(root).Select(Path.GetFileName).Order(StringComparer.Ordinal).Select(x => x!));
+            True(File.ReadAllText(Path.Combine(root, "Lucide-LICENSE.txt")).Contains("ISC License", StringComparison.Ordinal), "Licence Lucide absente.");
+
+            File.WriteAllText(Path.Combine(root, "README-user.md"), "modifié par l’utilisateur");
+            var second = LicenseExporter.Export(assembly, root);
+            True(!second.Success && second.ExistingFile is not null, "La seconde exportation devait refuser d’écraser.");
+            Equal("modifié par l’utilisateur", File.ReadAllText(Path.Combine(root, "README-user.md")));
+            Equal(0, second.Files.Count);
+        }
+        finally
+        {
+            var parent = Path.GetDirectoryName(root)!;
+            if (Directory.Exists(parent)) Directory.Delete(parent, true);
+        }
+        return Task.CompletedTask;
     }
 
     private static async Task WithUiCulture(string name, Func<Task> action)

@@ -10,16 +10,33 @@
     <Product>NightBloom</Product>
     <AssemblyTitle>NightBloom</AssemblyTitle>
     <Description>Le HDR de Windows, piloté écran par écran et adapté automatiquement à chaque jeu.</Description>
-    <Version>2.0.1</Version>
-    <AssemblyVersion>2.0.1.0</AssemblyVersion>
-    <FileVersion>2.0.1.0</FileVersion>
+    <Version>2.1.0</Version>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <FileVersion>2.1.0.0</FileVersion>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\NightBloom.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
-    <PublishDir>$(MSBuildThisFileDirectory)..\..\artifacts\publish\win-x64\</PublishDir>
+    <PublishDir>$(MSBuildThisFileDirectory)..\..\artifacts\portable\</PublishDir>
   </PropertyGroup>
+  <!-- Publication : un seul NightBloom.exe autonome (ni .pdb ni fichier voisin). Pas de découpage : WPF/WinForms ne le supportent pas. -->
+  <PropertyGroup Condition="'$(_IsPublishing)' == 'true'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Guide et licences intégrés, extraits par l'option export-licenses de NightBloom.exe (voir App.xaml.cs). -->
+    <EmbeddedResource Include="..\..\packaging\README-user.md" LogicalName="NightBloom.Notices.README-user.md" Link="Notices\README-user.md" />
+    <EmbeddedResource Include="..\..\packaging\COMPATIBILITY.txt" LogicalName="NightBloom.Notices.COMPATIBILITY.txt" Link="Notices\COMPATIBILITY.txt" />
+    <EmbeddedResource Include="..\..\packaging\licenses\Lucide-LICENSE.txt" LogicalName="NightBloom.Notices.Lucide-LICENSE.txt" Link="Notices\Lucide-LICENSE.txt" />
+    <EmbeddedResource Include="..\..\packaging\licenses\THIRD-PARTY-NOTICES.txt" LogicalName="NightBloom.Notices.THIRD-PARTY-NOTICES.txt" Link="Notices\THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="Assets\NightBloom.ico" />
     <Resource Include="Assets\NightBloom_v2.png" />

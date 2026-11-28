@@ -1,9 +1,46 @@
-NIGHTBLOOM 2.0.1 — COMPATIBILITY
-================================
+NIGHTBLOOM 2.1.0 — COMPATIBILITÉ / COMPATIBILITY
+================================================
+
+FRANÇAIS
+--------
+
+SYSTÈME CIBLE
+- Windows 11 64 bits (architecture x64).
+- Windows 11 24H2 (build 26100) ou plus récent recommandé.
+- Les versions antérieures de Windows 11 sont prises en charge lorsque l’API
+  Advanced Color historique et le pilote graphique le permettent.
+- Exécutable autonome : aucune installation de .NET n’est nécessaire.
+- Fonctionne hors ligne.
+
+MATÉRIEL ET SESSION
+- Un écran HDR et un pilote graphique qui expose correctement les API CCD de
+  Windows sont nécessaires pour activer le HDR.
+- Une session Bureau à distance ne permet généralement pas de piloter le HDR
+  des écrans physiques.
+- Un bref écran noir ou un clignotement peut survenir pendant la bascule.
+
+PORTÉE
+- L’application pilote le réglage HDR global géré par Windows pour l’écran choisi.
+- Elle ne modifie pas l’option HDR propre à un jeu.
+- Elle n’utilise aucune API propriétaire NVIDIA ou AMD.
+- Elle ne demande normalement pas de droits administrateur.
+
+LIMITES DU MODE DE REPLI
+Avant Windows 11 24H2, l’API historique regroupe HDR et couleurs avancées. Un
+écran seulement WCG peut donc être signalé compatible sans que la distinction
+HDR soit aussi précise qu’en 24H2.
+
+SIGNATURE
+La version 2.1.0 n’est pas signée numériquement. Aucun certificat auto-signé,
+de test ou non approuvé n’est utilisé. Windows SmartScreen peut afficher un
+avertissement : « Informations complémentaires », puis « Exécuter quand même ».
+Téléchargez toujours NightBloom.exe depuis une source de confiance.
+
+ENGLISH
+-------
 
 TARGET SYSTEM
-- Windows 11 64-bit.
-- x64 architecture.
+- Windows 11 64-bit (x64 architecture).
 - Windows 11 24H2 (build 26100) or later recommended.
 - Earlier Windows 11 versions are supported when the legacy Advanced Color API
   and the graphics driver allow it.
@@ -29,6 +66,6 @@ color together. A WCG-only display may therefore be reported as advanced-color
 capable without the HDR distinction being as precise as on 24H2.
 
 SIGNATURE
-This 2.0.1 release is not digitally signed. No self-signed, test or untrusted
-certificate is applied. Verify SHA256SUMS.txt and always get the package from a
-trusted source.
+Release 2.1.0 is not digitally signed. No self-signed, test or untrusted
+certificate is applied. Windows SmartScreen may show a warning: click
+"More info", then "Run anyway". Always get NightBloom.exe from a trusted source.

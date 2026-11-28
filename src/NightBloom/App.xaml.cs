@@ -42,6 +42,13 @@ public partial class App : System.Windows.Application
             var settings = await settingsService.LoadAsync(_lifetime.Token);
             Loc.Apply(settings.Language);
 
+            if (e.Args.Length > 0 && string.Equals(e.Args[0], "--export-licenses", StringComparison.OrdinalIgnoreCase))
+            {
+                AttachParentConsole();
+                Shutdown(ExportLicenses(e.Args));
+                return;
+            }
+
             var hdr = new HdrService(_logger);
             var displayService = new DisplayService(hdr, _logger);
             if (e.Args.Any(x => string.Equals(x, "--diagnostic", StringComparison.OrdinalIgnoreCase)))
@@ -197,10 +204,43 @@ public partial class App : System.Windows.Application
         base.OnExit(e);
     }
 
+    /// <summary>« --export-licenses &lt;dossier&gt; » : 0 si exporté, 1 si refusé ou en échec, 2 si l'appel est mal formé.</summary>
+    private int ExportLicenses(string[] args)
+    {
+        if (args.Length != 2 || string.IsNullOrWhiteSpace(args[1]))
+        {
+            Console.Error.WriteLine(Loc.T("Export.Usage"));
+            return 2;
+        }
+        try
+        {
+            var result = LicenseExporter.Export(typeof(App).Assembly, args[1]);
+            if (!result.Success)
+            {
+                Console.Error.WriteLine(Loc.F("Export.Exists", result.ExistingFile));
+                return 1;
+            }
+            Console.WriteLine(Loc.F("Export.Done", result.Files.Count, Path.GetFullPath(args[1])));
+            return 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
+                                       or InvalidOperationException or System.Security.SecurityException)
+        {
+            _logger?.LogError("Exportation des licences impossible.", ex);
+            Console.Error.WriteLine($"{Loc.F("Export.Failed", args[1])} {Loc.T("App.SeeLogs")}");
+            return 1;
+        }
+    }
+
     private static void AttachParentConsole()
     {
         if (!AttachConsole(0xFFFFFFFF)) return;
-        try { Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true }); } catch (IOException) { }
+        try
+        {
+            Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
+            Console.SetError(new StreamWriter(Console.OpenStandardError()) { AutoFlush = true });
+        }
+        catch (IOException) { }
     }
 
     [DllImport("kernel32.dll", SetLastError = true)]
