@@ -22,7 +22,10 @@ internal static class Program
         ("LegacySettingsKeepLanguage", LegacySettingsKeepLanguage),
         ("DictionariesHaveSameKeys", DictionariesHaveSameKeys),
         ("DiagnosticsFollowLanguage", DiagnosticsFollowLanguage),
-        ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved)
+        ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved),
+        ("ReportListsEachDisplay", ReportListsEachDisplay),
+        ("ReportHandlesNoCompatibleDisplay", ReportHandlesNoCompatibleDisplay),
+        ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce)
     ];
 
     private static async Task<int> Main()
@@ -311,6 +314,55 @@ internal static class Program
         True(!new StartupService(new TestLogger(), disabled, newPath).RepairMovedEntry(), "Sans entrée, rien ne doit être créé.");
         Equal(0, disabled.Values.Count);
         return Task.CompletedTask;
+    }
+
+    private static Task ReportListsEachDisplay()
+    {
+        var on = Display("hdr-on", true) with { FriendlyName = "LG OLED", HdrState = HdrState.Enabled };
+        var off = Display("hdr-off", false) with { FriendlyName = "Dell", HdrState = HdrState.Disabled };
+        var sdr = Display("sdr", false) with { FriendlyName = "Bureau", HdrCapability = HdrCapability.Unsupported };
+        var rows = HdrCapabilityReport.BuildCapabilityReport([on, off, sdr]);
+        SequenceEqual(
+            [new HdrCapabilityRow("LG OLED", true, true), new HdrCapabilityRow("Dell", true, false), new HdrCapabilityRow("Bureau", false, false)],
+            rows);
+        Equal(HdrReportOutcome.SomeCompatible, HdrCapabilityReport.Outcome(rows));
+        Equal(2, rows.Count(r => r.Supported));
+        return Task.CompletedTask;
+    }
+
+    private static Task ReportHandlesNoCompatibleDisplay()
+    {
+        var none = HdrCapabilityReport.BuildCapabilityReport([]);
+        Equal(0, none.Count);
+        Equal(HdrReportOutcome.NoDisplay, HdrCapabilityReport.Outcome(none));
+        Equal(HdrReportOutcome.NoDisplay, HdrCapabilityReport.Outcome(HdrCapabilityReport.BuildCapabilityReport(null!)));
+
+        var sdr = Display("sdr", true) with { HdrCapability = HdrCapability.Unsupported };
+        var unknown = Display("remote", false) with { HdrCapability = HdrCapability.Unknown, HdrState = HdrState.RemoteSessionUnavailable };
+        var rows = HdrCapabilityReport.BuildCapabilityReport([sdr, unknown]);
+        Equal(2, rows.Count);
+        True(rows.All(r => !r.Supported && !r.Enabled), "Aucun écran ne devrait être signalé compatible.");
+        Equal(HdrReportOutcome.NoneCompatible, HdrCapabilityReport.Outcome(rows));
+        return Task.CompletedTask;
+    }
+
+    private static async Task FirstRunShownOnlyOnce()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            var service = new SettingsService(new TestLogger(), root);
+            var settings = await service.LoadAsync();
+            True(FirstRunCheck.TryBegin(settings), "La vérification doit s’afficher au premier lancement.");
+            True(!FirstRunCheck.TryBegin(settings), "La vérification ne doit s’afficher qu’une fois.");
+            await service.SaveAsync(settings);
+
+            var reloaded = await service.LoadAsync();
+            True(!FirstRunCheck.TryBegin(reloaded), "Le choix doit survivre à un redémarrage.");
+            reloaded.ResetToDefaults();
+            True(!FirstRunCheck.TryBegin(reloaded), "Réinitialiser les réglages ne doit pas réafficher la vérification.");
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
     }
 
     private static async Task WithUiCulture(string name, Func<Task> action)

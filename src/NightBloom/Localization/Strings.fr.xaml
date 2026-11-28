@@ -155,6 +155,9 @@
     <sys:String x:Key="Settings.FlickerWarning">Avertissement de clignotement</sys:String>
     <sys:String x:Key="Settings.FlickerWarningDesc">Rappel affiché au-dessus de vos écrans.</sys:String>
     <sys:String x:Key="Settings.FlickerWarningA11y">Afficher l’avertissement de clignotement</sys:String>
+    <sys:String x:Key="Settings.CheckDisplays">Vérifier mes écrans</sys:String>
+    <sys:String x:Key="Settings.CheckDisplaysDesc">Indique quels écrans prennent en charge le HDR et s’il est activé.</sys:String>
+    <sys:String x:Key="Settings.CheckDisplaysButton">Vérifier</sys:String>
     <sys:String x:Key="Settings.SectionMaintenance">Maintenance</sys:String>
     <sys:String x:Key="Settings.Logs">Journaux</sys:String>
     <sys:String x:Key="Settings.LogsDesc">Le détail des opérations et des erreurs, utile en cas de souci.</sys:String>
@@ -201,6 +204,16 @@
     <sys:String x:Key="Confirm.DeleteText">Le profil « {0} » ne sera plus surveillé. Le HDR de vos écrans n’est pas modifié.</sys:String>
     <sys:String x:Key="Confirm.ResetTitle">Tout réinitialiser ?</sys:String>
     <sys:String x:Key="Confirm.ResetText">Tous les réglages reviendront à leur valeur d’origine et vos profils de jeux seront supprimés.</sys:String>
+
+    <!--  Vérification HDR (premier lancement)  -->
+    <sys:String x:Key="FirstRun.Title">Vos écrans et le HDR</sys:String>
+    <sys:String x:Key="FirstRun.Intro">NightBloom a vérifié quels écrans peuvent utiliser le HDR de Windows. Cette vérification lit seulement l’état actuel : rien n’a été modifié.</sys:String>
+    <sys:String x:Key="FirstRun.NoDisplay">Aucun écran actif n’a été détecté. Vérifiez que vos écrans sont branchés et que vous êtes dans une session Windows locale.</sys:String>
+    <sys:String x:Key="FirstRun.NoneCompatible">Aucun écran compatible HDR n’a été trouvé. NightBloom reste utilisable, mais ne pourra pas activer le HDR sur ces écrans.</sys:String>
+    <sys:String x:Key="FirstRun.SomeCompatible">{0} écran(s) sur {1} prennent en charge le HDR.</sys:String>
+    <sys:String x:Key="FirstRun.NotAvailable">HDR non disponible</sys:String>
+    <sys:String x:Key="FirstRun.Hint">Vous pourrez refaire cette vérification dans Réglages → Vérifier mes écrans.</sys:String>
+    <sys:String x:Key="FirstRun.Close">Compris</sys:String>
 
     <!--  Profil de jeu  -->
     <sys:String x:Key="Profile.New">Nouveau jeu</sys:String>

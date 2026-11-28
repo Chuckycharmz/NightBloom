@@ -155,6 +155,9 @@
     <sys:String x:Key="Settings.FlickerWarning">Flicker warning</sys:String>
     <sys:String x:Key="Settings.FlickerWarningDesc">Reminder shown above your displays.</sys:String>
     <sys:String x:Key="Settings.FlickerWarningA11y">Show the flicker warning</sys:String>
+    <sys:String x:Key="Settings.CheckDisplays">Check my displays</sys:String>
+    <sys:String x:Key="Settings.CheckDisplaysDesc">Shows which displays support HDR and whether it is on.</sys:String>
+    <sys:String x:Key="Settings.CheckDisplaysButton">Check</sys:String>
     <sys:String x:Key="Settings.SectionMaintenance">Maintenance</sys:String>
     <sys:String x:Key="Settings.Logs">Logs</sys:String>
     <sys:String x:Key="Settings.LogsDesc">Details of operations and errors, useful when something goes wrong.</sys:String>
@@ -201,6 +204,16 @@
     <sys:String x:Key="Confirm.DeleteText">The “{0}” profile will no longer be watched. Your displays’ HDR is not changed.</sys:String>
     <sys:String x:Key="Confirm.ResetTitle">Reset everything?</sys:String>
     <sys:String x:Key="Confirm.ResetText">All settings will return to their default values and your game profiles will be deleted.</sys:String>
+
+    <!--  HDR check (first launch)  -->
+    <sys:String x:Key="FirstRun.Title">Your displays and HDR</sys:String>
+    <sys:String x:Key="FirstRun.Intro">NightBloom checked which displays can use Windows HDR. This check only reads the current state: nothing was changed.</sys:String>
+    <sys:String x:Key="FirstRun.NoDisplay">No active display was detected. Make sure your displays are connected and that you are in a local Windows session.</sys:String>
+    <sys:String x:Key="FirstRun.NoneCompatible">No HDR-capable display was found. NightBloom still works, but it cannot turn HDR on for these displays.</sys:String>
+    <sys:String x:Key="FirstRun.SomeCompatible">{0} of {1} display(s) support HDR.</sys:String>
+    <sys:String x:Key="FirstRun.NotAvailable">HDR not available</sys:String>
+    <sys:String x:Key="FirstRun.Hint">You can run this check again from Settings → Check my displays.</sys:String>
+    <sys:String x:Key="FirstRun.Close">Got it</sys:String>
 
     <!--  Game profile  -->
     <sys:String x:Key="Profile.New">New game</sys:String>

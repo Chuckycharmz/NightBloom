@@ -71,6 +71,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         EditProfileCommand = new RelayCommand(parameter => { if (parameter is GameProfile profile) EditProfile(profile); });
         DeleteProfileCommand = new RelayCommand(parameter => { if (parameter is GameProfile profile) DeleteProfile(profile); });
         OpenLogsCommand = new RelayCommand(_ => OpenLogs());
+        CheckDisplaysCommand = new AsyncRelayCommand(_ => CheckDisplaysAsync());
         ResetSettingsCommand = new AsyncRelayCommand(_ => ResetSettingsAsync());
         DismissWarningCommand = new RelayCommand(_ => Settings.HideFlickerWarning = true);
         NavigateCommand = new RelayCommand(parameter =>
@@ -124,6 +125,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public RelayCommand EditProfileCommand { get; }
     public RelayCommand DeleteProfileCommand { get; }
     public RelayCommand OpenLogsCommand { get; }
+    public AsyncRelayCommand CheckDisplaysCommand { get; }
     public AsyncRelayCommand ResetSettingsCommand { get; }
     public RelayCommand DismissWarningCommand { get; }
     public RelayCommand NavigateCommand { get; }
@@ -441,6 +443,26 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    private async Task CheckDisplaysAsync()
+    {
+        await RefreshDisplaysAsync();
+        ShowCapabilityReport();
+    }
+
+    /// <summary>Lecture seule : le bilan s'appuie sur la dernière détection, sans toucher au HDR.</summary>
+    private void ShowCapabilityReport()
+    {
+        try
+        {
+            FirstRunDialog.ShowReport(this, HdrCapabilityReport.BuildCapabilityReport(CurrentDisplays()));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError("Impossible d’afficher la vérification HDR des écrans.", ex);
+            SetStatus(Loc.T("App.Unexpected"), StatusTone.Negative);
+        }
+    }
+
     private void OnSettingsChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(AppSettings.HideFlickerWarning)) OnPropertyChanged(nameof(ShowFlickerWarning));
@@ -641,6 +663,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         RegisterHotkey();
         await RefreshDisplaysAsync();
+        if (FirstRunCheck.TryBegin(Settings)) ShowCapabilityReport();
     }
 
     private void RestorePlacement()

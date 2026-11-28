@@ -879,6 +879,16 @@
                                     </controls:SettingRow>
 
                                     <TextBlock Text="{DynamicResource Settings.SectionMaintenance}" Style="{StaticResource SectionHeader}" />
+                                    <controls:SettingRow Icon="{StaticResource IconMonitorCheck}" Title="{DynamicResource Settings.CheckDisplays}"
+                                                         Description="{DynamicResource Settings.CheckDisplaysDesc}">
+                                        <Button Command="{Binding CheckDisplaysCommand}" Margin="0"
+                                                AutomationProperties.Name="{DynamicResource Settings.CheckDisplays}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <controls:AppIcon Data="{StaticResource IconMonitorCheck}" Width="16" Height="16" />
+                                                <TextBlock Text="{DynamicResource Settings.CheckDisplaysButton}" Margin="8,0,0,0" />
+                                            </StackPanel>
+                                        </Button>
+                                    </controls:SettingRow>
                                     <controls:SettingRow Icon="{StaticResource IconLogs}" Title="{DynamicResource Settings.Logs}"
                                                          Description="{DynamicResource Settings.LogsDesc}">
                                         <Button Command="{Binding OpenLogsCommand}" Margin="0">

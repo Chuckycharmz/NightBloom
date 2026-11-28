@@ -29,6 +29,7 @@ public sealed class AppSettings : INotifyPropertyChanged
     private string _globalHotkey = "Ctrl+Shift+H";
     private string? _defaultMonitorId;
     private bool _hideFlickerWarning;
+    private bool _firstRunCompleted;
     private string _language = Loc.WindowsLanguage();
 
     public int SchemaVersion { get; set; } = 3;
@@ -43,6 +44,8 @@ public sealed class AppSettings : INotifyPropertyChanged
     public bool HideFlickerWarning { get => _hideFlickerWarning; set => Set(ref _hideFlickerWarning, value); }
     /// <summary>Code de langue de l'interface (« fr » ou « en »); à défaut, celle de Windows.</summary>
     public string Language { get => _language; set => Set(ref _language, value); }
+    /// <summary>La vérification HDR du premier lancement a déjà été présentée; conservé lors d'une réinitialisation.</summary>
+    public bool FirstRunCompleted { get => _firstRunCompleted; set => Set(ref _firstRunCompleted, value); }
     public WindowPlacement? Placement { get; set; }
     public ObservableCollection<GameProfile> GameProfiles { get; set; } = [];
 
