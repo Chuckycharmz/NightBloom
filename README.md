@@ -261,3 +261,9 @@ No NuGet runtime dependency. The self-contained EXE bundles the .NET 8 runtime (
 - [DisplayConfigSetDeviceInfo](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-displayconfigsetdeviceinfo)
 - [DISPLAYCONFIG_DEVICE_INFO_TYPE](https://learn.microsoft.com/windows/win32/api/wingdi/ne-wingdi-displayconfig_device_info_type)
 - [QueryDisplayConfig](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-querydisplayconfig)
+
+## Licence / License
+
+Code sous licence MIT — voir [LICENSE](LICENSE). Les composants tiers gardent leur propre licence (voir les avis intégrés à l'EXE).
+
+MIT-licensed — see [LICENSE](LICENSE). Third-party components keep their own licenses (see the notices embedded in the EXE).
