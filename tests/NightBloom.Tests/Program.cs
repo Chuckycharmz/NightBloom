@@ -17,7 +17,12 @@ internal static class Program
         ("Sélection du moniteur", MonitorSelection),
         ("Détection de lancement et fermeture", ProcessTransitions),
         ("Correspondance de processus inaccessible", InaccessibleProcessFallback),
-        ("Sondage ciblé des processus", WatchedProcessNamesAreFiltered)
+        ("Sondage ciblé des processus", WatchedProcessNamesAreFiltered),
+        ("NewSettingsUseWindowsLanguage", NewSettingsUseWindowsLanguage),
+        ("LegacySettingsKeepLanguage", LegacySettingsKeepLanguage),
+        ("DictionariesHaveSameKeys", DictionariesHaveSameKeys),
+        ("DiagnosticsFollowLanguage", DiagnosticsFollowLanguage),
+        ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved)
     ];
 
     private static async Task<int> Main()
@@ -197,6 +202,138 @@ internal static class Program
         finally { Directory.Delete(root, true); }
     }
 
+    private static async Task NewSettingsUseWindowsLanguage()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            await WithUiCulture("fr-CA", async () =>
+            {
+                Equal("fr", AppSettings.CreateDefault().Language);
+                Equal("fr", (await new SettingsService(new TestLogger(), root).LoadAsync()).Language);
+            });
+            await WithUiCulture("en-US", () => { Equal("en", AppSettings.CreateDefault().Language); return Task.CompletedTask; });
+            await WithUiCulture("de-DE", async () =>
+            {
+                Equal("en", AppSettings.CreateDefault().Language);
+                Equal("en", (await new SettingsService(new TestLogger(), root).LoadAsync()).Language);
+            });
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    private static async Task LegacySettingsKeepLanguage()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var path = Path.Combine(root, "settings.json");
+        try
+        {
+            await WithUiCulture("fr-FR", async () =>
+            {
+                var service = new SettingsService(new TestLogger(), root);
+
+                // Version 2.0.x : pas de champ de langue, champ inconnu d'une version future.
+                await File.WriteAllTextAsync(path, """{"SchemaVersion":2,"GlobalHotkey":"Ctrl+Alt+K","GameDetectionIntervalSeconds":5,"FutureField":{"x":1},"GameProfiles":[]}""");
+                var legacy = await service.LoadAsync();
+                Equal("fr", legacy.Language);
+                Equal("Ctrl+Alt+K", legacy.GlobalHotkey);
+                Equal(5, legacy.GameDetectionIntervalSeconds);
+
+                await File.WriteAllTextAsync(path, """{"Language":"en","GlobalHotkey":"Ctrl+Alt+L"}""");
+                var chosen = await service.LoadAsync();
+                Equal("en", chosen.Language);
+                Equal("Ctrl+Alt+L", chosen.GlobalHotkey);
+
+                await File.WriteAllTextAsync(path, """{"Language":"de"}""");
+                Equal("fr", (await service.LoadAsync()).Language);
+
+                await File.WriteAllTextAsync(path, "{ illisible");
+                Equal("fr", (await service.LoadAsync()).Language);
+            });
+        }
+        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+    }
+
+    private static Task DictionariesHaveSameKeys()
+    {
+        var french = LoadDictionary("fr");
+        var english = LoadDictionary("en");
+        True(french.Count > 0 && english.Count > 0, "Dictionnaires vides.");
+        var onlyFrench = french.Keys.Except(english.Keys).ToArray();
+        var onlyEnglish = english.Keys.Except(french.Keys).ToArray();
+        True(onlyFrench.Length == 0 && onlyEnglish.Length == 0,
+            $"Clés désynchronisées. FR seulement : [{string.Join(", ", onlyFrench)}]; EN seulement : [{string.Join(", ", onlyEnglish)}].");
+        var empty = french.Concat(english).Where(x => string.IsNullOrWhiteSpace(x.Value)).Select(x => x.Key).ToArray();
+        True(empty.Length == 0, $"Valeurs vides : [{string.Join(", ", empty)}].");
+        return Task.CompletedTask;
+    }
+
+    private static async Task DiagnosticsFollowLanguage()
+    {
+        var french = LoadDictionary("fr");
+        var english = LoadDictionary("en");
+        var display = Display("monitor-1", true);
+        var diagnostic = new DiagnosticService(new FakeHdr(HdrState.Disabled), new FakeDisplays([display]));
+        try
+        {
+            NightBloom.Localization.Loc.Load("fr", french);
+            var frenchOutput = await diagnostic.RunAsync();
+            NightBloom.Localization.Loc.Load("en", english);
+            var englishOutput = await diagnostic.RunAsync();
+
+            foreach (var key in new[] { "Diag.Title", "Diag.SelectedApi", "Diag.Primary", "Capability.Supported", "State.Disabled" })
+            {
+                True(frenchOutput.Contains(french[key].Split('{')[0], StringComparison.Ordinal), $"Sortie FR sans « {key} ».");
+                True(englishOutput.Contains(english[key].Split('{')[0], StringComparison.Ordinal), $"Sortie EN sans « {key} ».");
+            }
+            True(!englishOutput.Contains("Moniteurs actifs", StringComparison.Ordinal) && !englishOutput.Contains("principal", StringComparison.Ordinal),
+                "Le diagnostic anglais contient encore du français en dur.");
+            True(!frenchOutput.Contains("Active monitors", StringComparison.Ordinal), "Le diagnostic français contient de l’anglais.");
+        }
+        finally { NightBloom.Localization.Loc.Load("en", english); }
+    }
+
+    private static Task StartupPathUpdatedWhenMoved()
+    {
+        const string newPath = @"D:\Apps\NightBloom\NightBloom.exe";
+        var moved = new FakeRunKey();
+        moved.Values["NightBloom"] = "\"C:\\Users\\me\\Downloads\\NightBloom.exe\" --minimized";
+        var service = new StartupService(new TestLogger(), moved, newPath);
+        True(!service.IsEnabled(), "L’ancienne entrée ne devrait pas correspondre au nouvel emplacement.");
+        True(service.RepairMovedEntry(), "L’entrée déplacée aurait dû être réécrite.");
+        Equal($"\"{newPath}\" --minimized", moved.Values["NightBloom"]);
+        True(service.IsEnabled(), "Le démarrage automatique doit rester actif après le déplacement.");
+        True(!service.RepairMovedEntry(), "Une entrée déjà à jour ne doit pas être réécrite.");
+        Equal(1, moved.WriteCount);
+
+        var disabled = new FakeRunKey();
+        True(!new StartupService(new TestLogger(), disabled, newPath).RepairMovedEntry(), "Sans entrée, rien ne doit être créé.");
+        Equal(0, disabled.Values.Count);
+        return Task.CompletedTask;
+    }
+
+    private static async Task WithUiCulture(string name, Func<Task> action)
+    {
+        var previous = System.Globalization.CultureInfo.CurrentUICulture;
+        System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo(name);
+        try { await action(); }
+        finally { System.Globalization.CultureInfo.CurrentUICulture = previous; }
+    }
+
+    private static Dictionary<string, string> LoadDictionary(string code)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Localization", $"Strings.{code}.xaml");
+        var xaml = System.Xml.Linq.XNamespace.Get("http://schemas.microsoft.com/winfx/2006/xaml");
+        var result = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var element in System.Xml.Linq.XDocument.Load(path).Root!.Elements())
+        {
+            var key = element.Attribute(xaml + "Key")?.Value ?? throw new InvalidOperationException($"Entrée sans clé dans {path}.");
+            if (!result.TryAdd(key, element.Value)) throw new InvalidOperationException($"Clé en double « {key} » dans {path}.");
+        }
+        return result;
+    }
+
     private static (ProfileExecutionCoordinator Coordinator, FakeHdr Hdr, DisplayInfo Display) Fixture(HdrState state)
     {
         var display = Display("monitor-1", true);
@@ -256,6 +393,15 @@ internal static class Program
             var list = displays.ToList();
             return list.FirstOrDefault(x => string.Equals(x.Id, preferredId, StringComparison.OrdinalIgnoreCase)) ?? list.FirstOrDefault(x => x.IsPrimary) ?? list.FirstOrDefault();
         }
+    }
+
+    private sealed class FakeRunKey : IRunKeyStore
+    {
+        public Dictionary<string, string> Values { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public int WriteCount { get; private set; }
+        public string? Read(string name) => Values.TryGetValue(name, out var value) ? value : null;
+        public void Write(string name, string value) { WriteCount++; Values[name] = value; }
+        public void Delete(string name) => Values.Remove(name);
     }
 
     private sealed class FakeSnapshots : IProcessSnapshotProvider

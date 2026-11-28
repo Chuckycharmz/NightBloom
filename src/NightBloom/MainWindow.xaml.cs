@@ -61,7 +61,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         _hdr = hdr;
         _logger = logger;
         WindowsText = $"Windows {hdr.WindowsVersion.Build}";
-        ApiDescription = $"{WindowsText} · {DiagnosticService.ApiName(hdr.SelectedApi)}";
 
         RefreshCommand = new AsyncRelayCommand(_ => RefreshDisplaysAsync());
         ToggleHdrCommand = new AsyncRelayCommand(parameter => ToggleAsync(parameter as DisplayViewModel));
@@ -105,7 +104,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     public AppSettings Settings { get; }
     public ObservableCollection<DisplayViewModel> Displays { get; } = [];
-    public string ApiDescription { get; }
+    public string ApiDescription => $"{WindowsText} · {DiagnosticService.ApiName(_hdr.SelectedApi)}";
     public string WindowsText { get; }
     public string VersionText => Loc.F("App.Version", AppVersion());
     public IReadOnlyList<LanguageOption> Languages => Loc.Languages;

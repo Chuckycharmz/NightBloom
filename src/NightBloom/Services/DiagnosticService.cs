@@ -1,43 +1,46 @@
 using System.Text;
 using System.Globalization;
+using NightBloom.Localization;
 using NightBloom.Models;
 
 namespace NightBloom.Services;
 
+/// <summary>Rapport texte de « --diagnostic », rédigé dans la langue de l'interface.</summary>
 public sealed class DiagnosticService(IHdrService hdr, IDisplayService displays)
 {
     public async Task<string> RunAsync(CancellationToken cancellationToken = default)
     {
         var output = new StringBuilder();
-        output.AppendLine("NightBloom — diagnostic");
-        AppendInvariant(output, $"Windows: {hdr.WindowsVersion}");
-        AppendInvariant(output, $"API HDR sélectionnée: {ApiName(hdr.SelectedApi)}");
+        output.AppendLine(Loc.T("Diag.Title"));
+        Line(output, "Diag.Windows", hdr.WindowsVersion);
+        Line(output, "Diag.SelectedApi", ApiName(hdr.SelectedApi));
         output.AppendLine();
         try
         {
             var detected = await displays.GetDisplaysAsync(cancellationToken).ConfigureAwait(false);
-            AppendInvariant(output, $"Moniteurs actifs: {detected.Count}");
+            Line(output, "Diag.ActiveDisplays", detected.Count);
             foreach (var display in detected)
             {
-                AppendInvariant(output, $"- {display.FriendlyName}{(display.IsPrimary ? " (principal)" : string.Empty)}");
-                AppendInvariant(output, $"  ID: {display.Id}");
-                AppendInvariant(output, $"  Source: {display.GdiDeviceName}");
-                AppendInvariant(output, $"  Compatibilité: {display.CapabilityText}");
-                AppendInvariant(output, $"  État: {display.StateText}");
-                if (!string.IsNullOrWhiteSpace(display.ErrorMessage)) AppendInvariant(output, $"  Erreur: {display.ErrorMessage}");
+                output.AppendLine(display.IsPrimary ? $"- {display.FriendlyName} {Loc.T("Diag.Primary")}" : $"- {display.FriendlyName}");
+                Line(output, "Diag.Id", display.Id, indent: true);
+                Line(output, "Diag.Source", display.GdiDeviceName, indent: true);
+                Line(output, "Diag.Capability", display.CapabilityText, indent: true);
+                Line(output, "Diag.State", display.StateText, indent: true);
+                if (!string.IsNullOrWhiteSpace(display.ErrorMessage)) Line(output, "Diag.Error", display.ErrorMessage, indent: true);
             }
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            AppendInvariant(output, $"Erreur de découverte: {ex.Message}");
+            Line(output, "Diag.DiscoveryError", ex.Message);
         }
         return output.ToString();
     }
 
     public static string ApiName(HdrApiKind api) => api == HdrApiKind.DedicatedHdrWindows1124H2
         ? "DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO_2 / DISPLAYCONFIG_SET_HDR_STATE"
-        : "DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO / DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE (repli)";
+        : $"DISPLAYCONFIG_GET_ADVANCED_COLOR_INFO / DISPLAYCONFIG_SET_ADVANCED_COLOR_STATE {Loc.T("Diag.Fallback")}";
 
-    private static void AppendInvariant(StringBuilder output, FormattableString value) =>
-        output.AppendLine(value.ToString(CultureInfo.InvariantCulture));
+    // Les valeurs techniques (version, nombres) restent au format invariant pour être comparables d'un poste à l'autre.
+    private static void Line(StringBuilder output, string key, object? value, bool indent = false) =>
+        output.AppendLine((indent ? "  " : string.Empty) + string.Format(CultureInfo.InvariantCulture, Loc.T(key), value));
 }

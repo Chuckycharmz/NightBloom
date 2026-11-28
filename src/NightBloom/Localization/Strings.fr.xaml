@@ -14,6 +14,20 @@
     <sys:String x:Key="App.StartupErrorTitle">Erreur de démarrage</sys:String>
     <sys:String x:Key="App.Unexpected">Une erreur inattendue est survenue.</sys:String>
 
+    <!--  Diagnostic : option de ligne de commande « diagnostic »  -->
+    <sys:String x:Key="Diag.Title">NightBloom — diagnostic</sys:String>
+    <sys:String x:Key="Diag.Windows">Windows : {0}</sys:String>
+    <sys:String x:Key="Diag.SelectedApi">API HDR sélectionnée : {0}</sys:String>
+    <sys:String x:Key="Diag.Fallback">(repli)</sys:String>
+    <sys:String x:Key="Diag.ActiveDisplays">Moniteurs actifs : {0}</sys:String>
+    <sys:String x:Key="Diag.Primary">(principal)</sys:String>
+    <sys:String x:Key="Diag.Id">ID : {0}</sys:String>
+    <sys:String x:Key="Diag.Source">Source : {0}</sys:String>
+    <sys:String x:Key="Diag.Capability">Compatibilité : {0}</sys:String>
+    <sys:String x:Key="Diag.State">État : {0}</sys:String>
+    <sys:String x:Key="Diag.Error">Erreur : {0}</sys:String>
+    <sys:String x:Key="Diag.DiscoveryError">Erreur de découverte : {0}</sys:String>
+
     <!--  Barre latérale  -->
     <sys:String x:Key="Brand.Tagline">Le HDR qui suit vos jeux</sys:String>
     <sys:String x:Key="Nav.Header">NAVIGATION</sys:String>

@@ -26,7 +26,8 @@ public partial class App : System.Windows.Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        Loc.Apply(Loc.DefaultLanguage);
+        // Langue de Windows d'abord : tout message affiché avant la lecture des réglages reste compréhensible.
+        Loc.Apply(Loc.WindowsLanguage());
         AppPaths.MigrateLegacyData();
         _logger = new FileLogger();
         _logger.Info("Démarrage de NightBloom.");
@@ -36,6 +37,11 @@ public partial class App : System.Windows.Application
 
         try
         {
+            // Des réglages illisibles donnent les valeurs par défaut, donc la langue de Windows.
+            var settingsService = new SettingsService(_logger);
+            var settings = await settingsService.LoadAsync(_lifetime.Token);
+            Loc.Apply(settings.Language);
+
             var hdr = new HdrService(_logger);
             var displayService = new DisplayService(hdr, _logger);
             if (e.Args.Any(x => string.Equals(x, "--diagnostic", StringComparison.OrdinalIgnoreCase)))
@@ -54,11 +60,9 @@ public partial class App : System.Windows.Application
                 return;
             }
 
-            var settingsService = new SettingsService(_logger);
-            var settings = await settingsService.LoadAsync(_lifetime.Token);
-            Loc.Apply(settings.Language);
             var startup = new StartupService(_logger);
             startup.MigrateLegacyEntry();
+            startup.RepairMovedEntry();
             settings.StartWithWindows = startup.IsEnabled();
             _coordinator = new ProfileExecutionCoordinator(hdr, displayService, _logger);
             _coordinator.HdrChanged += OnAutomaticHdrChanged;
@@ -77,7 +81,7 @@ public partial class App : System.Windows.Application
         catch (Exception ex)
         {
             _logger.LogError("Échec du démarrage.", ex);
-            System.Windows.MessageBox.Show($"{Loc.T("App.StartupFailed")}\n\n{ex.Message}\n\n{Loc.T("App.SeeLogs")}",
+            System.Windows.MessageBox.Show($"{Loc.T("App.StartupFailed")}\n\n{Loc.T("App.SeeLogs")}",
                 Loc.T("App.StartupErrorTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
@@ -141,7 +145,7 @@ public partial class App : System.Windows.Application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         _logger?.LogError("Exception WPF non gérée.", e.Exception);
-        System.Windows.MessageBox.Show($"{Loc.T("App.Unexpected")}\n\n{e.Exception.Message}", "NightBloom", MessageBoxButton.OK, MessageBoxImage.Error);
+        System.Windows.MessageBox.Show($"{Loc.T("App.Unexpected")}\n\n{Loc.T("App.SeeLogs")}", "NightBloom", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 

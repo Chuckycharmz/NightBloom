@@ -6,6 +6,7 @@
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="..\..\src\NightBloom\Localization\Strings.*.xaml" Link="Localization\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\..\src\NightBloom\NightBloom.csproj" />
   </ItemGroup>
 </Project>
