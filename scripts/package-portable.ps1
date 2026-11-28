@@ -70,6 +70,15 @@ if (-not $productVersion -or -not $productVersion.StartsWith($Version)) {
 }
 
 try {
+    # Le marqueur portable doit être présent dans l'EXE publié, sinon la réparation de l'entrée Run serait inactive.
+    $marker = Join-Path $verificationRoot 'startup-diagnostics.txt'
+    New-Item -ItemType Directory -Path $verificationRoot -Force | Out-Null
+    $exitCode = Invoke-NightBloom @('--startup-diagnostics', $marker)
+    if ($exitCode -ne 0) { throw "--startup-diagnostics a retourné le code $exitCode." }
+    $markerText = (Get-Content -LiteralPath $marker -Raw).Trim()
+    if ($markerText -ne 'portable=true') { throw "L'EXE publié ne se déclare pas portable : '$markerText'." }
+    Write-Host "Marqueur de build : $markerText"
+
     $notices = Join-Path $verificationRoot 'notices'
     $exitCode = Invoke-NightBloom @('--export-licenses', $notices)
     if ($exitCode -ne 0) { throw "--export-licenses a retourné le code $exitCode." }
@@ -96,4 +105,4 @@ $size = [Math]::Round((Get-Item -LiteralPath $executable).Length / 1MB, 1)
 $hash = (Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
 Write-Host "EXE portable vérifié : $executable ($size Mo, version $productVersion)"
 Write-Host "SHA-256 : $hash  NightBloom.exe"
-Write-Host 'Vérifié : fichier unique, licences exportables, refus d''écrasement, diagnostic.'
+Write-Host 'Vérifié : fichier unique, marqueur portable, licences exportables, refus d''écrasement, diagnostic.'

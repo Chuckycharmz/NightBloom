@@ -24,6 +24,7 @@ internal static class Program
         ("DiagnosticsFollowLanguage", DiagnosticsFollowLanguage),
         ("StartupPathUpdatedWhenMoved", StartupPathUpdatedWhenMoved),
         ("StartupRepairSkippedForDevBuilds", StartupRepairSkippedForDevBuilds),
+        ("PortableExeInBinFolderIsRepaired", PortableExeInBinFolderIsRepaired),
         ("ReportListsEachDisplay", ReportListsEachDisplay),
         ("ReportHandlesNoCompatibleDisplay", ReportHandlesNoCompatibleDisplay),
         ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce),
@@ -304,7 +305,7 @@ internal static class Program
         const string newPath = @"D:\Apps\NightBloom\NightBloom.exe";
         var moved = new FakeRunKey();
         moved.Values["NightBloom"] = "\"C:\\Users\\me\\Downloads\\NightBloom.exe\" --minimized";
-        var service = new StartupService(new TestLogger(), moved, newPath);
+        var service = new StartupService(new TestLogger(), moved, newPath, isPortable: true);
         True(!service.IsEnabled(), "L’ancienne entrée ne devrait pas correspondre au nouvel emplacement.");
         True(service.RepairMovedEntry(), "L’entrée déplacée aurait dû être réécrite.");
         Equal($"\"{newPath}\" --minimized", moved.Values["NightBloom"]);
@@ -313,7 +314,7 @@ internal static class Program
         Equal(1, moved.WriteCount);
 
         var disabled = new FakeRunKey();
-        True(!new StartupService(new TestLogger(), disabled, newPath).RepairMovedEntry(), "Sans entrée, rien ne doit être créé.");
+        True(!new StartupService(new TestLogger(), disabled, newPath, isPortable: true).RepairMovedEntry(), "Sans entrée, rien ne doit être créé.");
         Equal(0, disabled.Values.Count);
         return Task.CompletedTask;
     }
@@ -395,34 +396,35 @@ internal static class Program
 
     private static Task StartupRepairSkippedForDevBuilds()
     {
-        var root = Path.Combine(Path.GetTempPath(), "NightBloom.Tests", Guid.NewGuid().ToString("N"));
         const string installed = "\"C:\\Tools\\NightBloom\\NightBloom.exe\" --minimized";
-        try
-        {
-            // Build de développement : dossier bin\ ou NightBloom.dll à côté de l'EXE (pas un fichier unique publié).
-            var binExe = Path.Combine(root, "src", "NightBloom", "bin", "Debug", "NightBloom.exe");
-            var looseDir = Path.Combine(root, "loose");
-            Directory.CreateDirectory(looseDir);
-            File.WriteAllBytes(Path.Combine(looseDir, "NightBloom.dll"), []);
-            var looseExe = Path.Combine(looseDir, "NightBloom.exe");
-            foreach (var devExe in new[] { binExe, looseExe })
-            {
-                var store = new FakeRunKey();
-                store.Values["NightBloom"] = installed;
-                var service = new StartupService(new TestLogger(), store, devExe);
-                True(!service.RepairMovedEntry(), $"Une build de développement ne doit pas réécrire l’entrée ({devExe}).");
-                service.SetEnabled(false);
-                Equal(installed, store.Values["NightBloom"]);
-                Equal(0, store.WriteCount);
-            }
+        const string devExe = @"C:\dev\NightBloom\src\NightBloom\bin\Debug\net8.0-windows10.0.19041.0\NightBloom.exe";
 
-            var published = Path.Combine(root, "portable", "NightBloom.exe");
-            var publishedStore = new FakeRunKey();
-            publishedStore.Values["NightBloom"] = installed;
-            True(new StartupService(new TestLogger(), publishedStore, published).RepairMovedEntry(), "L’EXE publié doit réparer l’entrée.");
-            Equal($"\"{published}\" --minimized", publishedStore.Values["NightBloom"]);
+        // L'assembly compilé par « dotnet build » (référencé par ces tests) ne porte pas le marqueur portable.
+        True(!AppBuild.IsPortable(typeof(AppSettings).Assembly), "Une build dotnet build ne doit pas se déclarer portable.");
+
+        var store = new FakeRunKey();
+        store.Values["NightBloom"] = installed;
+        store.Values["HDRGameSwitcher"] = "\"C:\\Old\\HDRGameSwitcher.exe\" --minimized";
+        var dev = new StartupService(new TestLogger(), store, devExe, isPortable: false);
+        True(!dev.RepairMovedEntry(), "Une build de développement ne doit pas réécrire l’entrée.");
+        dev.MigrateLegacyEntry();
+        dev.SetEnabled(false);
+        Equal(installed, store.Values["NightBloom"]);
+        True(store.Values.ContainsKey("HDRGameSwitcher"), "Une build de développement ne doit pas migrer l’ancienne entrée.");
+        Equal(0, store.WriteCount);
+        return Task.CompletedTask;
+    }
+
+    private static Task PortableExeInBinFolderIsRepaired()
+    {
+        const string installed = "\"C:\\Tools\\NightBloom\\NightBloom.exe\" --minimized";
+        foreach (var path in new[] { @"C:\bin\NightBloom.exe", @"C:\Users\me\bin\NightBloom.exe", @"C:\Tools\bin\NightBloom.exe" })
+        {
+            var store = new FakeRunKey();
+            store.Values["NightBloom"] = installed;
+            True(new StartupService(new TestLogger(), store, path, isPortable: true).RepairMovedEntry(), $"L’EXE portable dans {path} doit réparer l’entrée.");
+            Equal($"\"{path}\" --minimized", store.Values["NightBloom"]);
         }
-        finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
         return Task.CompletedTask;
     }
 

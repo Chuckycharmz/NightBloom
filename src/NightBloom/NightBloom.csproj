@@ -30,6 +30,10 @@
     <PublishTrimmed>false</PublishTrimmed>
     <DebugType>none</DebugType>
   </PropertyGroup>
+  <!-- Marqueur réservé à l'EXE portable publié : active la réparation/migration de l'entrée Run (StartupService). -->
+  <ItemGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <AssemblyMetadata Include="NightBloomPortable" Value="true" />
+  </ItemGroup>
   <ItemGroup>
     <!-- Guide et licences intégrés, extraits par l'option export-licenses de NightBloom.exe (voir App.xaml.cs). -->
     <EmbeddedResource Include="..\..\packaging\README-user.md" LogicalName="NightBloom.Notices.README-user.md" Link="Notices\README-user.md" />

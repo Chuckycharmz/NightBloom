@@ -26,6 +26,12 @@ public partial class App : System.Windows.Application
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        // Option cachée de vérification de build : écrit seulement « portable=true|false » dans le fichier indiqué.
+        if (e.Args.Length > 0 && string.Equals(e.Args[0], "--startup-diagnostics", StringComparison.OrdinalIgnoreCase))
+        {
+            Shutdown(WriteStartupDiagnostics(e.Args));
+            return;
+        }
         // Langue de Windows d'abord : tout message affiché avant la lecture des réglages reste compréhensible.
         Loc.Apply(Loc.WindowsLanguage());
         AppPaths.MigrateLegacyData();
@@ -228,6 +234,21 @@ public partial class App : System.Windows.Application
         {
             _logger?.LogError("Exportation des licences impossible.", ex);
             Console.Error.WriteLine($"{Loc.F("Export.Failed", args[1])} {Loc.T("App.SeeLogs")}");
+            return 1;
+        }
+    }
+
+    private static int WriteStartupDiagnostics(string[] args)
+    {
+        if (args.Length != 2 || string.IsNullOrWhiteSpace(args[1])) return 2;
+        try
+        {
+            File.WriteAllText(args[1], $"portable={(AppBuild.IsPortable() ? "true" : "false")}");
+            return 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException
+                                       or System.Security.SecurityException)
+        {
             return 1;
         }
     }

@@ -41,21 +41,26 @@ public sealed class StartupService : IStartupService
     private readonly IAppLogger _logger;
     private readonly IRunKeyStore _store;
     private readonly string _executablePath;
+    private readonly bool _isPortable;
 
-    public StartupService(IAppLogger logger, IRunKeyStore? store = null, string? executablePath = null)
+    /// <param name="isPortable">Par défaut, le marqueur de build portable (<see cref="AppBuild.IsPortable()"/>).</param>
+    public StartupService(IAppLogger logger, IRunKeyStore? store = null, string? executablePath = null, bool? isPortable = null)
     {
         _logger = logger;
         _store = store ?? new RegistryRunKeyStore();
         _executablePath = executablePath
             ?? Environment.ProcessPath
             ?? Path.Combine(AppContext.BaseDirectory, $"{AppPaths.ProductName}.exe");
+        _isPortable = isPortable ?? AppBuild.IsPortable();
     }
 
     private string ExpectedCommand => $"\"{_executablePath}\" --minimized";
 
-    /// <summary>L'entrée de l'ancien nom pointe vers un exécutable renommé: elle est remplacée sans perdre le choix de l'utilisateur.</summary>
+    /// <summary>L'entrée de l'ancien nom pointe vers un exécutable renommé: elle est remplacée sans perdre le choix de l'utilisateur.
+    /// Réservé à l'EXE portable publié, comme <see cref="RepairMovedEntry"/>.</summary>
     public void MigrateLegacyEntry()
     {
+        if (!_isPortable) return;
         try
         {
             if (_store.Read(LegacyValueName) is null) return;
@@ -73,7 +78,7 @@ public sealed class StartupService : IStartupService
     /// Jamais depuis une build de développement, pour ne pas détourner l'entrée de l'EXE réellement utilisé.</summary>
     public bool RepairMovedEntry()
     {
-        if (!IsPublishedApp(_executablePath))
+        if (!_isPortable)
         {
             _logger.Info("Build de développement : l’entrée de démarrage automatique n’est pas réécrite.");
             return false;
@@ -94,15 +99,6 @@ public sealed class StartupService : IStartupService
     }
 
     public bool IsEnabled() => string.Equals(_store.Read(ValueName), ExpectedCommand, StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>EXE publié en fichier unique : hors d'un dossier bin\ et sans NightBloom.dll à côté.</summary>
-    public static bool IsPublishedApp(string executablePath)
-    {
-        var directory = Path.GetDirectoryName(Path.GetFullPath(executablePath)) ?? string.Empty;
-        var inBin = directory.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
-            .Any(segment => string.Equals(segment, "bin", StringComparison.OrdinalIgnoreCase));
-        return !inBin && !File.Exists(Path.Combine(directory, $"{AppPaths.ProductName}.dll"));
-    }
 
     /// <summary>N'écrit que si l'état change : une entrée pointant vers une autre copie n'est pas supprimée par simple enregistrement.</summary>
     public void SetEnabled(bool enabled)
