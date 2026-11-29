@@ -9,8 +9,8 @@ internal static class WindowTheme
     private const int UseImmersiveDarkModeBefore20H1 = 19;
     private const int UseImmersiveDarkMode = 20;
     private const int CaptionColor = 35;
-    // COLORREF (0x00BBGGRR) de la barre latérale #1F1E1C.
-    private const int DarkCaption = 0x001C1E1F;
+    // COLORREF (0x00BBGGRR) du fond noir #0B0B0B.
+    private const int DarkCaption = 0x000B0B0B;
 
     internal static void EnableDarkTitleBar(Window window)
     {

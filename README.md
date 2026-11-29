@@ -8,7 +8,7 @@ NightBloom (anciennement HDR Game Switcher) est une petite application Windows 1
 
 ### Télécharger
 
-1. Téléchargez **`NightBloom.exe`** depuis la page **Releases** du dépôt GitHub (version 2.1.0). C’est le seul fichier à télécharger : pas de ZIP, pas d’installation, pas de .NET à installer.
+1. Téléchargez **`NightBloom.exe`** depuis la page **Releases** du dépôt GitHub (version 2.2.0). C’est le seul fichier à télécharger : pas de ZIP, pas d’installation, pas de .NET à installer.
 2. Placez-le où vous voulez (par exemple `C:\Outils\NightBloom\`), puis double-cliquez dessus.
 
 ### Avertissement SmartScreen
@@ -18,7 +18,7 @@ L’exécutable n’est pas signé numériquement. Au premier lancement, Windows
 ### Utiliser
 
 - **Premier lancement** : NightBloom indique quels écrans prennent en charge le HDR et s’il est activé. Rien n’est modifié; la vérification peut être refaite dans **Réglages → Vérifier mes écrans**.
-- **Écrans** : activez ou désactivez le HDR de chaque écran; **Identifier** affiche un numéro sur chaque écran.
+- **Écrans** : activez ou désactivez le HDR de chaque écran; le mur d’écrans les dessine à leur format réel (orange = HDR activé) et un clic amène à la ligne correspondante; **Identifier** affiche un numéro sur chaque écran.
 - **Jeux** : ajoutez un jeu (bouton ou glisser-déposer d’un `.exe`), choisissez l’écran et l’action au lancement (activer, désactiver, ne rien modifier). L’état d’origine est restauré à la fermeture du jeu.
 - **Raccourci global** : `Ctrl+Shift+H` par défaut, modifiable dans **Réglages**; il bascule le HDR de l’écran du raccourci, même fenêtre masquée.
 - **Zone de notification** : double-clic pour ouvrir, clic droit pour activer, désactiver ou basculer le HDR, **Quitter** pour arrêter proprement (avec restauration).
@@ -105,7 +105,7 @@ Les tests utilisent uniquement des doubles HDR et un faux registre : ils ne modi
 
 Le script compile, lance les tests, publie en `win-x64` autonome (fichier unique compressé, ReadyToRun, sans `.pdb`, sans découpage), puis vérifie que `artifacts\portable` contient **uniquement** `NightBloom.exe`, que sa version est correcte, qu’il porte le marqueur de build portable (option cachée `--startup-diagnostics <fichier>` → `portable=true`; une build `dotnet build` répond `portable=false` et ne touche jamais à l’entrée Run), que `--export-licenses` fonctionne puis refuse d’écraser, et que `--diagnostic` réussit. Il affiche ensuite la taille et la somme SHA-256 de l’EXE. `.\scripts\package-portable.ps1` refait seulement la publication et les vérifications.
 
-La version 2.1.0 n’est volontairement **pas signée** : aucun certificat auto-signé ou de test n’est utilisé.
+La version 2.2.0 n’est volontairement **pas signée** : aucun certificat auto-signé ou de test n’est utilisé.
 
 #### API HDR
 
@@ -149,7 +149,7 @@ NightBloom (formerly HDR Game Switcher) is a lightweight Windows 11 app that rea
 
 ### Download
 
-1. Download **`NightBloom.exe`** from the GitHub repository’s **Releases** page (version 2.1.0). It is the only file to download: no ZIP, no installer, no .NET to install.
+1. Download **`NightBloom.exe`** from the GitHub repository’s **Releases** page (version 2.2.0). It is the only file to download: no ZIP, no installer, no .NET to install.
 2. Put it wherever you like (for example `C:\Tools\NightBloom\`), then double-click it.
 
 ### SmartScreen warning
@@ -159,7 +159,7 @@ The executable is not digitally signed. On first launch, Windows SmartScreen may
 ### Use
 
 - **First launch**: NightBloom shows which displays support HDR and whether it is on. Nothing is changed; run the check again from **Settings → Check my displays**.
-- **Displays**: turn HDR on or off for each display; **Identify** shows a number on each screen.
+- **Displays**: turn HDR on or off for each display; the display wall draws them at their real shape (orange = HDR on) and a click jumps to the matching row; **Identify** shows a number on each screen.
 - **Games**: add a game (button or drag and drop an `.exe`), choose the display and the launch action (turn on, turn off, leave unchanged). The original state is restored when the game exits.
 - **Global shortcut**: `Ctrl+Shift+H` by default, configurable in **Settings**; it toggles HDR on the shortcut display, even with the window hidden.
 - **Notification area**: double-click to open, right-click to turn HDR on, off or toggle it, **Quit** to stop cleanly (with restore).
@@ -226,7 +226,7 @@ Tests only use HDR test doubles and a fake registry: they never change the machi
 
 The script builds, runs the tests, publishes a self-contained `win-x64` single compressed file (ReadyToRun, no `.pdb`, no trimming), then checks that `artifacts\portable` contains **only** `NightBloom.exe`, that its version is correct, that it carries the portable build marker (hidden `--startup-diagnostics <file>` option → `portable=true`; a `dotnet build` output answers `portable=false` and never touches the Run entry), that `--export-licenses` works and then refuses to overwrite, and that `--diagnostic` succeeds. It then prints the EXE size and SHA-256 checksum. `.\scripts\package-portable.ps1` only redoes the publish and checks.
 
-Release 2.1.0 is deliberately **unsigned**: no self-signed or test certificate is used.
+Release 2.2.0 is deliberately **unsigned**: no self-signed or test certificate is used.
 
 #### HDR APIs
 

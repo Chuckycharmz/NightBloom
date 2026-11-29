@@ -48,7 +48,7 @@ public partial class FirstRunDialog : Window
             StateText = Loc.T(row.Enabled ? "State.Enabled" : "State.Disabled");
             AccessibleText = row.Supported ? $"{Name}, {CapabilityText}, {StateText}" : $"{Name}, {CapabilityText}";
             Icon = (Geometry)resources.FindResource(row.Supported ? "IconMonitorCheck" : "IconMonitorOff");
-            IconBrush = (System.Windows.Media.Brush)resources.FindResource(row.Enabled ? "SuccessBrush" : row.Supported ? "AccentTextBrush" : "SubtleBrush");
+            IconBrush = (System.Windows.Media.Brush)resources.FindResource(row.Enabled ? "AccentTextBrush" : row.Supported ? "MutedBrush" : "SubtleBrush");
         }
 
         public string Name { get; }

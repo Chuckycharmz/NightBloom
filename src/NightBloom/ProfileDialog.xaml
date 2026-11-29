@@ -11,15 +11,6 @@
         Background="{StaticResource BackgroundBrush}">
 
     <Grid>
-        <Ellipse Width="520" Height="360" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-220,-180,0" IsHitTestVisible="False">
-            <Ellipse.Fill>
-                <RadialGradientBrush>
-                    <GradientStop Color="#2EEB5E28" Offset="0" />
-                    <GradientStop Color="#00252422" Offset="1" />
-                </RadialGradientBrush>
-            </Ellipse.Fill>
-        </Ellipse>
-
         <Grid Margin="28,24,28,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -33,17 +24,16 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Width="56" Height="56" CornerRadius="16" BorderThickness="1" BorderBrush="{StaticResource BloomBorderBrush}"
-                        Background="{StaticResource SurfaceRaisedBrush}">
+                <Border Width="52" Height="52" CornerRadius="12" Background="{StaticResource SurfaceRaisedBrush}">
                     <Grid>
                         <Image x:Name="GameIcon" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"
                                Source="{Binding Profile.ExecutablePath, Converter={StaticResource ExecutableIcon}}" />
-                        <controls:AppIcon Data="{StaticResource IconGamepad}" Width="26" Height="26" Foreground="{StaticResource AccentTextBrush}"
+                        <controls:AppIcon Data="{StaticResource IconGamepad}" Width="24" Height="24" Foreground="{StaticResource MutedBrush}"
                                           Visibility="{Binding Source, ElementName=GameIcon, Converter={StaticResource PresenceToVisibility}, ConverterParameter=invert}" />
                     </Grid>
                 </Border>
                 <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{Binding HeaderTitle}" Style="{StaticResource PageTitle}" FontSize="23" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding HeaderTitle}" Style="{StaticResource PageTitle}" FontSize="21" TextTrimming="CharacterEllipsis" />
                     <TextBlock Text="{DynamicResource Profile.Subtitle}" Style="{StaticResource BodyMuted}" Margin="0,3,0,0" />
                 </StackPanel>
             </Grid>
@@ -51,7 +41,7 @@
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0" Margin="0,0,-6,0">
                 <StackPanel>
 
-                    <TextBlock Text="{DynamicResource Profile.SectionGame}" Style="{StaticResource SectionHeader}" Margin="4,0,0,9" />
+                    <TextBlock controls:Caps.Text="{DynamicResource Profile.SectionGame}" Style="{StaticResource SectionHeader}" Margin="4,0,0,9" />
                     <Border Style="{StaticResource Card}" Padding="18,16">
                         <StackPanel>
                             <TextBlock Text="{DynamicResource Profile.Name}" Style="{StaticResource FieldLabel}" />
@@ -69,7 +59,7 @@
                                          ToolTip="{Binding Profile.ExecutablePath}" />
                                 <Button Grid.Column="1" Click="Browse_Click" Margin="9,0,0,0" AutomationProperties.Name="{DynamicResource Profile.BrowseA11y}">
                                     <StackPanel Orientation="Horizontal">
-                                        <controls:AppIcon Data="{StaticResource IconFolder}" Width="16" Height="16" />
+                                        <controls:AppIcon Data="{StaticResource IconFolder}" Width="15" Height="15" Foreground="{StaticResource MutedBrush}" />
                                         <TextBlock Text="{DynamicResource Profile.Browse}" Margin="8,0,0,0" />
                                     </StackPanel>
                                 </Button>
@@ -79,7 +69,7 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="{DynamicResource Profile.SectionDisplay}" Style="{StaticResource SectionHeader}" />
+                    <TextBlock controls:Caps.Text="{DynamicResource Profile.SectionDisplay}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource Card}" Padding="18,16">
                         <ComboBox ItemsSource="{Binding Displays}" SelectedValuePath="Id" SelectedValue="{Binding Profile.MonitorId}"
                                   AutomationProperties.Name="{DynamicResource Profile.SectionDisplay}">
@@ -95,16 +85,14 @@
                         </ComboBox>
                     </Border>
 
-                    <TextBlock Text="{DynamicResource Profile.SectionLaunch}" Style="{StaticResource SectionHeader}" />
+                    <TextBlock controls:Caps.Text="{DynamicResource Profile.SectionLaunch}" Style="{StaticResource SectionHeader}" />
                     <UniformGrid Columns="3" Margin="0,0,-10,0">
                         <RadioButton Style="{StaticResource ChoiceTile}" Margin="0,0,10,0" GroupName="LaunchAction"
                                      IsChecked="{Binding Profile.LaunchAction, Converter={StaticResource EqualsToBool}, ConverterParameter=Enable}"
                                      AutomationProperties.Name="{DynamicResource Action.Enable}">
                             <StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="#37352F" BorderBrush="#5C574E">
-                                    <controls:AppIcon Data="{StaticResource IconSun}" Width="18" Height="18" Foreground="{StaticResource PetalBrush}" />
-                                </Border>
-                                <TextBlock Text="{DynamicResource Action.Enable}" FontWeight="SemiBold" FontSize="13.5" Margin="0,12,0,0" />
+                                <controls:AppIcon Data="{StaticResource IconSun}" Width="18" Height="18" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Left" />
+                                <TextBlock Text="{DynamicResource Action.Enable}" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
                                 <TextBlock Text="{DynamicResource Profile.EnableDesc}" Style="{StaticResource Caption}" Margin="0,3,0,0" />
                             </StackPanel>
                         </RadioButton>
@@ -112,10 +100,8 @@
                                      IsChecked="{Binding Profile.LaunchAction, Converter={StaticResource EqualsToBool}, ConverterParameter=Disable}"
                                      AutomationProperties.Name="{DynamicResource Action.Disable}">
                             <StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left">
-                                    <controls:AppIcon Data="{StaticResource IconMoon}" Width="18" Height="18" Foreground="{StaticResource AccentTextBrush}" />
-                                </Border>
-                                <TextBlock Text="{DynamicResource Action.Disable}" FontWeight="SemiBold" FontSize="13.5" Margin="0,12,0,0" />
+                                <controls:AppIcon Data="{StaticResource IconMoon}" Width="18" Height="18" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Left" />
+                                <TextBlock Text="{DynamicResource Action.Disable}" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
                                 <TextBlock Text="{DynamicResource Profile.DisableDesc}" Style="{StaticResource Caption}" Margin="0,3,0,0" />
                             </StackPanel>
                         </RadioButton>
@@ -123,17 +109,14 @@
                                      IsChecked="{Binding Profile.LaunchAction, Converter={StaticResource EqualsToBool}, ConverterParameter=NoChange}"
                                      AutomationProperties.Name="{DynamicResource Action.NoChange}">
                             <StackPanel>
-                                <Border Style="{StaticResource IconTile}" HorizontalAlignment="Left" Background="{StaticResource SurfaceRaisedBrush}"
-                                        BorderBrush="{StaticResource BorderBrush}">
-                                    <controls:AppIcon Data="{StaticResource IconMinus}" Width="18" Height="18" Foreground="{StaticResource MutedBrush}" />
-                                </Border>
-                                <TextBlock Text="{DynamicResource Action.NoChange}" FontWeight="SemiBold" FontSize="13.5" Margin="0,12,0,0" />
+                                <controls:AppIcon Data="{StaticResource IconMinus}" Width="18" Height="18" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Left" />
+                                <TextBlock Text="{DynamicResource Action.NoChange}" FontWeight="SemiBold" FontSize="13.5" Margin="0,10,0,0" />
                                 <TextBlock Text="{DynamicResource Profile.NoChangeDesc}" Style="{StaticResource Caption}" Margin="0,3,0,0" />
                             </StackPanel>
                         </RadioButton>
                     </UniformGrid>
 
-                    <TextBlock Text="{DynamicResource Profile.SectionOptions}" Style="{StaticResource SectionHeader}" />
+                    <TextBlock controls:Caps.Text="{DynamicResource Profile.SectionOptions}" Style="{StaticResource SectionHeader}" />
                     <controls:SettingRow Icon="{StaticResource IconRestore}" Title="{DynamicResource Profile.Restore}"
                                          Description="{DynamicResource Profile.RestoreDesc}">
                         <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding Profile.RestoreOnExit}"
@@ -146,7 +129,7 @@
                     </controls:SettingRow>
 
                     <Border Background="{StaticResource ErrorSoftBrush}" BorderBrush="{StaticResource ErrorBorderBrush}" BorderThickness="1"
-                            CornerRadius="12" Padding="14,12" Margin="0,12,0,0"
+                            CornerRadius="10" Padding="14,12" Margin="0,12,0,0"
                             Visibility="{Binding ErrorMessage, Converter={StaticResource PresenceToVisibility}}">
                         <StackPanel Orientation="Horizontal">
                             <controls:AppIcon Data="{StaticResource IconAlert}" Width="17" Height="17"
@@ -166,7 +149,7 @@
                     <Button Content="{DynamicResource Common.Cancel}" Click="Cancel_Click" IsCancel="True" />
                     <Button Click="Save_Click" Style="{StaticResource PrimaryButton}" IsDefault="True" Margin="0">
                         <StackPanel Orientation="Horizontal">
-                            <controls:AppIcon Data="{StaticResource IconCheck}" Width="16" Height="16" StrokeWidth="2.4" Foreground="#FFFCF2" />
+                            <controls:AppIcon Data="{StaticResource IconCheck}" Width="15" Height="15" StrokeWidth="2.4" />
                             <TextBlock Text="{Binding SaveText}" Margin="8,0,0,0" />
                         </StackPanel>
                     </Button>

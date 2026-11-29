@@ -156,6 +156,19 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    /// <summary>« HDR activé sur l'écran N » quand l'écran du jeu en cours est en HDR; vide sinon.</summary>
+    public string RunningHdrText
+    {
+        get
+        {
+            var display = Settings.GameProfiles
+                .Where(p => p.IsEnabled && p.RuntimeStatus == GameRuntimeStatus.Running)
+                .Select(p => Displays.FirstOrDefault(d => string.Equals(d.Id, p.MonitorId, StringComparison.OrdinalIgnoreCase)))
+                .FirstOrDefault(d => d is { IsHdrEnabled: true });
+            return display is null ? string.Empty : Loc.F("Side.HdrOnDisplay", display.Number);
+        }
+    }
+
     public bool ShowFlickerWarning
     {
         get => !Settings.HideFlickerWarning;
@@ -493,11 +506,24 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         IdentifyDisplaysCommand.RaiseCanExecuteChanged();
         OnPropertyChanged(nameof(HdrSummaryText));
         OnPropertyChanged(nameof(DefaultDisplayName));
+        OnPropertyChanged(nameof(RunningHdrText));
+    }
+
+    /// <summary>Clic sur un écran du mur : amène sa ligne à l'écran et y place le focus, sans rien basculer.</summary>
+    private void OnWallScreenClick(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.DataContext is not DisplayViewModel display) return;
+        if (DisplayList.ItemContainerGenerator.ContainerFromItem(display) is not ContentPresenter row) return;
+        row.BringIntoView();
+        var target = row.ContentTemplate?.FindName("HdrToggle", row) as UIElement;
+        if (target is null || !target.IsEnabled || !target.IsVisible) target = row.ContentTemplate?.FindName("DefaultButton", row) as UIElement;
+        target?.Focus();
     }
 
     private void OnDisplayChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(DisplayViewModel.IsHdrEnabled)) OnPropertyChanged(nameof(HdrSummaryText));
+        if (e.PropertyName == nameof(DisplayViewModel.IsHdrEnabled)) { OnPropertyChanged(nameof(HdrSummaryText)); OnPropertyChanged(nameof(RunningHdrText)); }
+        if (e.PropertyName == nameof(DisplayViewModel.Number)) OnPropertyChanged(nameof(RunningHdrText));
         if (e.PropertyName == nameof(DisplayViewModel.FriendlyName)) OnPropertyChanged(nameof(DefaultDisplayName));
     }
 
@@ -521,6 +547,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         OnPropertyChanged(nameof(ActiveProfileCount));
         OnPropertyChanged(nameof(RunningGameText));
+        OnPropertyChanged(nameof(RunningHdrText));
     }
 
     private void ScheduleAutoSave()

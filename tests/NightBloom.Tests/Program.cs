@@ -28,8 +28,19 @@ internal static class Program
         ("ReportListsEachDisplay", ReportListsEachDisplay),
         ("ReportHandlesNoCompatibleDisplay", ReportHandlesNoCompatibleDisplay),
         ("FirstRunShownOnlyOnce", FirstRunShownOnlyOnce),
-        ("ExportLicensesRefusesOverwrite", ExportLicensesRefusesOverwrite)
+        ("ExportLicensesRefusesOverwrite", ExportLicensesRefusesOverwrite),
+        ("ScreenWallKeepsRealRatio", ScreenWallKeepsRealRatio)
     ];
+
+    private static Task ScreenWallKeepsRealRatio()
+    {
+        Equal((168.0, 94.5), ScreenShape.Fit(ScreenShape.AspectRatio(2560, 1440), 168, 112));
+        Equal((63.0, 112.0), ScreenShape.Fit(ScreenShape.AspectRatio(1440, 2560), 168, 112));
+        Equal((168.0, 72.0), ScreenShape.Fit(ScreenShape.AspectRatio(3440, 1474), 168, 112));
+        Equal(16.0 / 9.0, ScreenShape.AspectRatio(0, 1080));
+        Equal((168.0, 94.5), ScreenShape.Fit(double.NaN, 168, 112));
+        return Task.CompletedTask;
+    }
 
     private static async Task<int> Main()
     {

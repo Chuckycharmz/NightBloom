@@ -8,7 +8,7 @@
         <Setter Property="Height" Value="20" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="IsTabStop" Value="False" />
-        <Setter Property="Foreground" Value="#FFFCF2" />
+        <Setter Property="Foreground" Value="#E6E7E1" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:AppIcon}">
@@ -29,35 +29,35 @@
     </Style>
 
     <Style TargetType="{x:Type controls:HotkeyBox}">
-        <Setter Property="Height" Value="40" />
+        <Setter Property="Height" Value="38" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="MinWidth" Value="240" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type controls:HotkeyBox}">
-                    <Border x:Name="Shell" Background="#1C1B19" BorderBrush="#403D39" BorderThickness="1" CornerRadius="10" Padding="12,0">
+                    <Border x:Name="Shell" Background="#0B0B0B" BorderBrush="#2A2B27" BorderThickness="1" CornerRadius="10" Padding="12,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <controls:AppIcon x:Name="Glyph" Data="{DynamicResource IconKeyboard}" Width="17" Height="17"
-                                              Foreground="#8E887E" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                              Foreground="#6D6F66" VerticalAlignment="Center" Margin="0,0,10,0" />
                             <TextBlock x:Name="Value" Grid.Column="1" Text="{Binding Hotkey, RelativeSource={RelativeSource TemplatedParent}}"
-                                       Foreground="#FFFCF2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                            <TextBlock x:Name="Capture" Grid.Column="1" Text="{DynamicResource Hotkey.Capture}" Foreground="#F5956B" FontWeight="SemiBold"
+                                       Foreground="#E6E7E1" FontFamily="Cascadia Mono,Consolas" FontSize="12.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="Capture" Grid.Column="1" Text="{DynamicResource Hotkey.Capture}" Foreground="#EB5E28" FontWeight="SemiBold"
                                        VerticalAlignment="Center" Visibility="Collapsed" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Shell" Property="BorderBrush" Value="#57534C" />
+                            <Setter TargetName="Shell" Property="BorderBrush" Value="#3A3B36" />
                         </Trigger>
                         <Trigger Property="IsCapturing" Value="True">
                             <Setter TargetName="Shell" Property="BorderBrush" Value="#EB5E28" />
-                            <Setter TargetName="Shell" Property="Background" Value="#3D2A21" />
-                            <Setter TargetName="Glyph" Property="Foreground" Value="#F5956B" />
+                            <Setter TargetName="Shell" Property="Background" Value="#121211" />
+                            <Setter TargetName="Glyph" Property="Foreground" Value="#EB5E28" />
                             <Setter TargetName="Value" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Capture" Property="Visibility" Value="Visible" />
                         </Trigger>

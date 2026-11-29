@@ -47,6 +47,9 @@
     <sys:String x:Key="Quick.DisplayPrefix" xml:space="preserve">Écran : </sys:String>
     <sys:String x:Key="Quick.ToggleTip">Basculer le HDR maintenant</sys:String>
     <sys:String x:Key="Quick.ToggleA11y">Basculer le HDR de l’écran par défaut</sys:String>
+    <sys:String x:Key="Quick.Toggle">Basculer le HDR</sys:String>
+    <sys:String x:Key="Side.HdrOnDisplay">HDR activé sur l’écran {0}</sys:String>
+    <sys:String x:Key="Wall.GoToDisplay">Aller à l’écran {0} dans la liste</sys:String>
     <sys:String x:Key="Summary.NoDisplay">aucun</sys:String>
     <sys:String x:Key="Summary.NoGame">Aucun</sys:String>
 

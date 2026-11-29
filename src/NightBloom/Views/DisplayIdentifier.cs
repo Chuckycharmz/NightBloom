@@ -43,9 +43,7 @@ public static class DisplayIdentifier
 
     private static Window Create(System.Drawing.Rectangle bounds, string label, bool highlighted)
     {
-        var bloom = new LinearGradientBrush(
-            [new GradientStop(Hex("#FFFCF2"), 0), new GradientStop(Hex("#F2733F"), 0.55), new GradientStop(Hex("#EB5E28"), 1)],
-            new System.Windows.Point(0, 0), new System.Windows.Point(1, 1));
+        var accent = new SolidColorBrush(Hex("#EB5E28"));
         var window = new Window
         {
             WindowStyle = WindowStyle.None,
@@ -59,8 +57,8 @@ public static class DisplayIdentifier
             WindowStartupLocation = WindowStartupLocation.Manual,
             Content = new Border
             {
-                Background = new SolidColorBrush(Color.FromArgb(0xEE, 0x25, 0x24, 0x22)),
-                BorderBrush = highlighted ? bloom : new SolidColorBrush(Hex("#403D39")),
+                Background = new SolidColorBrush(Color.FromArgb(0xF2, 0x0B, 0x0B, 0x0B)),
+                BorderBrush = highlighted ? accent : new SolidColorBrush(Hex("#3A3B36")),
                 BorderThickness = new Thickness(highlighted ? 5 : 3),
                 CornerRadius = new CornerRadius(28),
                 HorizontalAlignment = HorizontalAlignment.Center,
@@ -75,15 +73,15 @@ public static class DisplayIdentifier
                             Text = label,
                             FontSize = 180,
                             FontWeight = FontWeights.SemiBold,
-                            FontFamily = new FontFamily("Segoe UI Variable Display, Segoe UI"),
-                            Foreground = highlighted ? bloom : new SolidColorBrush(Hex("#FFFCF2")),
+                            FontFamily = new FontFamily("Cascadia Mono, Consolas"),
+                            Foreground = highlighted ? accent : new SolidColorBrush(Hex("#E6E7E1")),
                             HorizontalAlignment = HorizontalAlignment.Center
                         },
                         new TextBlock
                         {
                             Text = Loc.T(highlighted ? "Identify.Shortcut" : "Identify.Detected"),
                             FontSize = 22,
-                            Foreground = new SolidColorBrush(Hex("#CCC5B9")),
+                            Foreground = new SolidColorBrush(Hex("#A5A79B")),
                             HorizontalAlignment = HorizontalAlignment.Center
                         },
                         new TextBlock
@@ -91,7 +89,7 @@ public static class DisplayIdentifier
                             Text = "NightBloom",
                             FontSize = 13,
                             Margin = new Thickness(0, 10, 0, 0),
-                            Foreground = new SolidColorBrush(Hex("#8E887E")),
+                            Foreground = new SolidColorBrush(Hex("#85877D")),
                             HorizontalAlignment = HorizontalAlignment.Center
                         }
                     }

@@ -47,6 +47,9 @@
     <sys:String x:Key="Quick.DisplayPrefix" xml:space="preserve">Display: </sys:String>
     <sys:String x:Key="Quick.ToggleTip">Toggle HDR now</sys:String>
     <sys:String x:Key="Quick.ToggleA11y">Toggle HDR on the default display</sys:String>
+    <sys:String x:Key="Quick.Toggle">Toggle HDR</sys:String>
+    <sys:String x:Key="Side.HdrOnDisplay">HDR on for display {0}</sys:String>
+    <sys:String x:Key="Wall.GoToDisplay">Go to display {0} in the list</sys:String>
     <sys:String x:Key="Summary.NoDisplay">none</sys:String>
     <sys:String x:Key="Summary.NoGame">None</sys:String>
 

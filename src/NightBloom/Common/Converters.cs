@@ -13,14 +13,14 @@ namespace NightBloom.Common;
 /// <summary>Traduit un <see cref="StatusTone"/> en pinceau; le paramètre "soft" renvoie la teinte de fond.</summary>
 public sealed class ToneToBrushConverter : IValueConverter
 {
-    private static readonly SolidColorBrush NeutralText = Frozen("#CCC5B9");
+    private static readonly SolidColorBrush NeutralText = Frozen("#A5A79B");
     private static readonly SolidColorBrush PositiveText = Frozen("#9CC47F");
     private static readonly SolidColorBrush WarningText = Frozen("#E9B44C");
-    private static readonly SolidColorBrush NegativeText = Frozen("#E8505B");
-    private static readonly SolidColorBrush NeutralSoft = Frozen("#33312E");
-    private static readonly SolidColorBrush PositiveSoft = Frozen("#2C3325");
-    private static readonly SolidColorBrush WarningSoft = Frozen("#3A3122");
-    private static readonly SolidColorBrush NegativeSoft = Frozen("#3A2224");
+    private static readonly SolidColorBrush NegativeText = Frozen("#FF6B6B");
+    private static readonly SolidColorBrush NeutralSoft = Frozen("#181817");
+    private static readonly SolidColorBrush PositiveSoft = Frozen("#151A12");
+    private static readonly SolidColorBrush WarningSoft = Frozen("#1C1912");
+    private static readonly SolidColorBrush NegativeSoft = Frozen("#1E1414");
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {

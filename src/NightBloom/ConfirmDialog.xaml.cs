@@ -21,10 +21,8 @@ public partial class ConfirmDialog : Window
         {
             ConfirmButton.Style = (Style)FindResource("PrimaryButton");
             ConfirmButton.IsDefault = true;
-            IconShell.Background = (System.Windows.Media.Brush)FindResource("AccentSoftBrush");
-            IconShell.BorderBrush = (System.Windows.Media.Brush)FindResource("AccentBorderBrush");
             Glyph.Data = (System.Windows.Media.Geometry)FindResource("IconInfo");
-            Glyph.Foreground = (System.Windows.Media.Brush)FindResource("AccentTextBrush");
+            Glyph.Foreground = (System.Windows.Media.Brush)FindResource("MutedBrush");
         }
         // Une action destructrice ne doit jamais être validée par un simple appui sur Entrée.
         Loaded += (_, _) => (destructive ? CancelButton : ConfirmButton).Focus();

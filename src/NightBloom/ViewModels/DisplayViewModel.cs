@@ -14,8 +14,11 @@ public sealed class DisplayViewModel(DisplayInfo model) : INotifyPropertyChanged
         nameof(Tone), nameof(ErrorMessage), nameof(IsHdrEnabled), nameof(CanControlHdr),
         nameof(IsPrimary), nameof(HasError), nameof(SwitchToolTip), nameof(DetailsText), nameof(DetailsToolTip),
         nameof(CapabilityText), nameof(IsHdrCapable), nameof(ResolutionText), nameof(RefreshRateText),
-        nameof(BitsText), nameof(ConnectionText)
+        nameof(BitsText), nameof(ConnectionText), nameof(SpecsText), nameof(PreviewWidth), nameof(PreviewHeight)
     ];
+
+    private const double PreviewMaxWidth = 168;
+    private const double PreviewMaxHeight = 112;
 
     private DisplayInfo _model = model;
     private bool _isBusy;
@@ -41,6 +44,15 @@ public sealed class DisplayViewModel(DisplayInfo model) : INotifyPropertyChanged
     public string RefreshRateText => _model.RefreshRateText;
     public string BitsText => _model.BitsPerColorChannel > 0 ? $"{_model.BitsPerColorChannel} bits" : string.Empty;
     public string ConnectionText => _model.ConnectionText;
+
+    /// <summary>Ligne de caractéristiques : « 2560 × 1440 · 360 Hz · 10 bits · DisplayPort ».</summary>
+    public string SpecsText => string.Join(" · ", new[] { ResolutionText, RefreshRateText, BitsText, ConnectionText }.Where(part => part.Length > 0));
+
+    /// <summary>Taille de l'écran dans le mur d'écrans, à son vrai ratio (portrait compris).</summary>
+    public double PreviewWidth => Preview.Width;
+    public double PreviewHeight => Preview.Height;
+    private (double Width, double Height) Preview =>
+        ScreenShape.Fit(ScreenShape.AspectRatio(_model.PixelWidth, _model.PixelHeight), PreviewMaxWidth, PreviewMaxHeight);
 
     /// <summary>Cible du raccourci global et des nouveaux profils.</summary>
     public bool IsDefault

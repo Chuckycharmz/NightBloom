@@ -10,9 +10,9 @@
     <Product>NightBloom</Product>
     <AssemblyTitle>NightBloom</AssemblyTitle>
     <Description>Le HDR de Windows, piloté écran par écran et adapté automatiquement à chaque jeu.</Description>
-    <Version>2.1.0</Version>
-    <AssemblyVersion>2.1.0.0</AssemblyVersion>
-    <FileVersion>2.1.0.0</FileVersion>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\NightBloom.ico</ApplicationIcon>
