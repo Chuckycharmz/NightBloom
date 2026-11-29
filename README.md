@@ -8,7 +8,7 @@ NightBloom (anciennement HDR Game Switcher) est une petite application Windows 1
 
 ### Télécharger
 
-1. Téléchargez **`NightBloom.exe`** depuis la page **Releases** du dépôt GitHub (version 2.2.0). C’est le seul fichier à télécharger : pas de ZIP, pas d’installation, pas de .NET à installer.
+1. Téléchargez **`NightBloom.exe`** depuis la page **Releases** du dépôt GitHub (version 2.2.1). C’est le seul fichier à télécharger : pas de ZIP, pas d’installation, pas de .NET à installer.
 2. Placez-le où vous voulez (par exemple `C:\Outils\NightBloom\`), puis double-cliquez dessus.
 
 ### Avertissement SmartScreen
@@ -105,7 +105,7 @@ Les tests utilisent uniquement des doubles HDR et un faux registre : ils ne modi
 
 Le script compile, lance les tests, publie en `win-x64` autonome (fichier unique compressé, ReadyToRun, sans `.pdb`, sans découpage), puis vérifie que `artifacts\portable` contient **uniquement** `NightBloom.exe`, que sa version est correcte, qu’il porte le marqueur de build portable (option cachée `--startup-diagnostics <fichier>` → `portable=true`; une build `dotnet build` répond `portable=false` et ne touche jamais à l’entrée Run), que `--export-licenses` fonctionne puis refuse d’écraser, et que `--diagnostic` réussit. Il affiche ensuite la taille et la somme SHA-256 de l’EXE. `.\scripts\package-portable.ps1` refait seulement la publication et les vérifications.
 
-La version 2.2.0 n’est volontairement **pas signée** : aucun certificat auto-signé ou de test n’est utilisé.
+La version 2.2.1 n’est volontairement **pas signée** : aucun certificat auto-signé ou de test n’est utilisé.
 
 #### API HDR
 
@@ -149,7 +149,7 @@ NightBloom (formerly HDR Game Switcher) is a lightweight Windows 11 app that rea
 
 ### Download
 
-1. Download **`NightBloom.exe`** from the GitHub repository’s **Releases** page (version 2.2.0). It is the only file to download: no ZIP, no installer, no .NET to install.
+1. Download **`NightBloom.exe`** from the GitHub repository’s **Releases** page (version 2.2.1). It is the only file to download: no ZIP, no installer, no .NET to install.
 2. Put it wherever you like (for example `C:\Tools\NightBloom\`), then double-click it.
 
 ### SmartScreen warning
@@ -226,7 +226,7 @@ Tests only use HDR test doubles and a fake registry: they never change the machi
 
 The script builds, runs the tests, publishes a self-contained `win-x64` single compressed file (ReadyToRun, no `.pdb`, no trimming), then checks that `artifacts\portable` contains **only** `NightBloom.exe`, that its version is correct, that it carries the portable build marker (hidden `--startup-diagnostics <file>` option → `portable=true`; a `dotnet build` output answers `portable=false` and never touches the Run entry), that `--export-licenses` works and then refuses to overwrite, and that `--diagnostic` succeeds. It then prints the EXE size and SHA-256 checksum. `.\scripts\package-portable.ps1` only redoes the publish and checks.
 
-Release 2.2.0 is deliberately **unsigned**: no self-signed or test certificate is used.
+Release 2.2.1 is deliberately **unsigned**: no self-signed or test certificate is used.
 
 #### HDR APIs
 

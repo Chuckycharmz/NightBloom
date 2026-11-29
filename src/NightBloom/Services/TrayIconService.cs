@@ -1,6 +1,5 @@
 using System.Drawing;
 using System.ComponentModel;
-using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using NightBloom.Localization;
 using NightBloom.Models;
@@ -16,6 +15,8 @@ public sealed class TrayIconService : IDisposable
     private readonly IAppLogger _logger;
     private readonly Func<Task> _quit;
     private readonly NotifyIcon _icon;
+    private readonly Icon _hdrOnIcon = LoadTrayIcon("NightBloom.Tray_HDR_On.ico");
+    private readonly Icon _hdrOffIcon = LoadTrayIcon("NightBloom.Tray_HDR_Off.ico");
     private readonly ContextMenuStrip _menu = new();
     private IReadOnlyList<DisplayInfo> _cache = [];
     private bool _allowMenuOpen;
@@ -34,17 +35,19 @@ public sealed class TrayIconService : IDisposable
         _icon = new NotifyIcon
         {
             Text = "NightBloom",
-            Icon = CreateIcon(),
+            Icon = _hdrOffIcon,
             Visible = true,
             ContextMenuStrip = _menu
         };
         _icon.DoubleClick += (_, _) => _window.Dispatcher.Invoke(_window.ActivateFromTray);
         _menu.Items.Add(new ToolStripMenuItem(Loc.T("Tray.Loading")) { Enabled = false });
         _menu.Opening += OnMenuOpening;
+        _ = RefreshCacheAsync();
     }
 
     public void ShowHdrNotification(DisplayInfo display, HdrOperationResult result)
     {
+        _ = RefreshCacheAsync();
         if (!_settings.ShowNotifications) return;
         _icon.ShowBalloonTip(3000, "NightBloom",
             result.Success
@@ -57,8 +60,9 @@ public sealed class TrayIconService : IDisposable
     {
         _icon.Visible = false;
         _menu.Dispose();
-        _icon.Icon?.Dispose();
         _icon.Dispose();
+        _hdrOnIcon.Dispose();
+        _hdrOffIcon.Dispose();
     }
 
     private async Task RebuildMenuAsync()
@@ -66,6 +70,7 @@ public sealed class TrayIconService : IDisposable
         try
         {
             _cache = await _displays.GetDisplaysAsync();
+            UpdateIcon();
             BuildMenu(_cache);
         }
         catch (Exception ex)
@@ -135,8 +140,28 @@ public sealed class TrayIconService : IDisposable
 
     private async Task RefreshCacheAsync()
     {
-        try { _cache = await _displays.GetDisplaysAsync(); }
+        try
+        {
+            _cache = await _displays.GetDisplaysAsync();
+            UpdateIcon();
+        }
         catch (Exception ex) { _logger.LogError("Relecture de l’état HDR pour le menu impossible.", ex); }
+    }
+
+    /// <summary>Orange flower while HDR is on for any display, grey otherwise; the tooltip says which.</summary>
+    private void UpdateIcon()
+    {
+        if (!_icon.Visible) return;
+        var on = _cache.Any(d => d.HdrState == HdrState.Enabled);
+        _icon.Icon = on ? _hdrOnIcon : _hdrOffIcon;
+        _icon.Text = $"NightBloom · HDR {Loc.T(on ? "State.Enabled" : "State.Disabled")}";
+    }
+
+    private static Icon LoadTrayIcon(string resourceName)
+    {
+        using var stream = typeof(TrayIconService).Assembly.GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException($"Missing embedded icon {resourceName}.");
+        return new Icon(stream, SystemInformation.SmallIconSize);
     }
 
     private void AddAction(string text, DisplayInfo? display, bool enabled)
@@ -154,46 +179,6 @@ public sealed class TrayIconService : IDisposable
         var refresh = _window.Dispatcher.InvokeAsync(_window.RefreshDisplaysAsync);
         await refresh.Task.Unwrap();
     }
-
-    private static Icon CreateIcon()
-    {
-        var executablePath = Environment.ProcessPath;
-        if (!string.IsNullOrWhiteSpace(executablePath))
-        {
-            var associatedIcon = Icon.ExtractAssociatedIcon(executablePath);
-            if (associatedIcon is not null)
-            {
-                using (associatedIcon)
-                {
-                    return (Icon)associatedIcon.Clone();
-                }
-            }
-        }
-
-        using var bitmap = new Bitmap(32, 32);
-        using (var graphics = Graphics.FromImage(bitmap))
-        {
-            graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            graphics.Clear(Color.Transparent);
-            using var background = new SolidBrush(Color.FromArgb(235, 94, 40));
-            graphics.FillRoundedRectangle(background, new RectangleF(1, 3, 30, 22), 5);
-            using var screen = new SolidBrush(Color.FromArgb(37, 36, 34));
-            graphics.FillRoundedRectangle(screen, new RectangleF(4, 6, 24, 16), 3);
-            using var font = new Font("Segoe UI", 7, FontStyle.Bold, GraphicsUnit.Pixel);
-            using var text = new SolidBrush(Color.White);
-            graphics.DrawString("HDR", font, text, new PointF(7, 10));
-            using var stand = new Pen(Color.FromArgb(235, 94, 40), 3);
-            graphics.DrawLine(stand, 16, 24, 16, 29);
-            graphics.DrawLine(stand, 10, 29, 22, 29);
-        }
-        var handle = bitmap.GetHicon();
-        try { return (Icon)Icon.FromHandle(handle).Clone(); }
-        finally { DestroyIcon(handle); }
-    }
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyIcon(IntPtr handle);
 }
 
 internal sealed class NightMenuRenderer() : ToolStripProfessionalRenderer(new NightColorTable())
@@ -232,20 +217,5 @@ internal sealed class NightMenuRenderer() : ToolStripProfessionalRenderer(new Ni
         public override Color MenuItemPressedGradientEnd => Hover;
         public override Color SeparatorDark => Border;
         public override Color SeparatorLight => Background;
-    }
-}
-
-internal static class GraphicsExtensions
-{
-    public static void FillRoundedRectangle(this Graphics graphics, Brush brush, RectangleF bounds, float radius)
-    {
-        using var path = new System.Drawing.Drawing2D.GraphicsPath();
-        var d = radius * 2;
-        path.AddArc(bounds.X, bounds.Y, d, d, 180, 90);
-        path.AddArc(bounds.Right - d, bounds.Y, d, d, 270, 90);
-        path.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0, 90);
-        path.AddArc(bounds.X, bounds.Bottom - d, d, d, 90, 90);
-        path.CloseFigure();
-        graphics.FillPath(brush, path);
     }
 }

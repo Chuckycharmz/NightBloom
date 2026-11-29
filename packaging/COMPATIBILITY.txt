@@ -1,4 +1,4 @@
-NIGHTBLOOM 2.2.0 — COMPATIBILITÉ / COMPATIBILITY
+NIGHTBLOOM 2.2.1 — COMPATIBILITÉ / COMPATIBILITY
 ================================================
 
 FRANÇAIS
@@ -31,7 +31,7 @@ Avant Windows 11 24H2, l’API historique regroupe HDR et couleurs avancées. Un
 HDR soit aussi précise qu’en 24H2.
 
 SIGNATURE
-La version 2.2.0 n’est pas signée numériquement. Aucun certificat auto-signé,
+La version 2.2.1 n’est pas signée numériquement. Aucun certificat auto-signé,
 de test ou non approuvé n’est utilisé. Windows SmartScreen peut afficher un
 avertissement : « Informations complémentaires », puis « Exécuter quand même ».
 Téléchargez toujours NightBloom.exe depuis une source de confiance.
@@ -66,6 +66,6 @@ color together. A WCG-only display may therefore be reported as advanced-color
 capable without the HDR distinction being as precise as on 24H2.
 
 SIGNATURE
-Release 2.2.0 is not digitally signed. No self-signed, test or untrusted
+Release 2.2.1 is not digitally signed. No self-signed, test or untrusted
 certificate is applied. Windows SmartScreen may show a warning: click
 "More info", then "Run anyway". Always get NightBloom.exe from a trusted source.

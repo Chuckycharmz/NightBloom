@@ -1,4 +1,4 @@
-# NightBloom 2.2.0 — Guide rapide / Quick guide
+# NightBloom 2.2.1 — Guide rapide / Quick guide
 
 ## Français
 

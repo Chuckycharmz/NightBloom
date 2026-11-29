@@ -740,7 +740,7 @@
                                         </Grid.ColumnDefinitions>
                                         <Image Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality">
                                             <Image.Source>
-                                                <BitmapImage UriSource="pack://application:,,,/Assets/NightBloom_v2.png" DecodePixelWidth="144" />
+                                                <BitmapImage UriSource="pack://application:,,,/Assets/NightBloom.png" DecodePixelWidth="144" />
                                             </Image.Source>
                                         </Image>
                                         <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
